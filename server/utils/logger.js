@@ -25,12 +25,13 @@ export const logger = {
   error: (msg, extra) => emitir('error', msg, extra),
 };
 
-// Middleware: registra método, URL, status y duración de cada petición
+// Middleware: registra método, URL, status y duración de cada petición,
+// con el X-Request-Id para correlacionar cliente↔servidor.
 export function loggerMiddleware(req, res, next) {
   const inicio = process.hrtime.bigint();
   res.on('finish', () => {
     const ms = Number(process.hrtime.bigint() - inicio) / 1e6;
-    logger.info(`${req.method} ${req.originalUrl} → ${res.statusCode} (${ms.toFixed(1)} ms)`);
+    logger.info(`[${req.id ?? '-'}] ${req.method} ${req.originalUrl} → ${res.statusCode} (${ms.toFixed(1)} ms)`);
   });
   next();
 }

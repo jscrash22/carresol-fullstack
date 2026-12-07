@@ -1,0 +1,94 @@
+﻿
+> carresol-server@2.0.0 test
+> node scripts/smoke-test.js
+
+=== SMOKE TEST Carresol API ÔÇö http://localhost:3000 ÔÇö 2026-12-07T03:38:02.762Z ===
+Backend: PostgreSQL real (modelo ER completo). Contrase├▒as: NO se imprimen.
+
+PASS Ô£ô 1. Login admin ÔåÆ 200 + token + rol admin ÔÇö rol: admin
+PASS Ô£ô 2. Login usuario ÔåÆ 200 + rol user
+PASS Ô£ô 3. GET /api/productos p├║blico ÔåÆ ÔëÑ 25 productos con variantes ÔÇö total: 25, variante 1: REL-IMP-ORO
+PASS Ô£ô 4. Filtro por categor├¡a anillos ÔåÆ 5 y solo anillos
+PASS Ô£ô 5. GET /api/productos/:id ÔåÆ detalle con materiales e im├ígenes
+PASS Ô£ô 6. Producto inexistente ÔåÆ 404 NO_ENCONTRADO
+PASS Ô£ô 7. Admin crea producto (payload cl├ísico ┬º6) ÔåÆ 201 con variante autom├ítica ÔÇö id: 26, sku: REL-PRO-SMO-TES-ACE-NICA-2RGF
+PASS Ô£ô 8. User crea producto ÔåÆ 403 PROHIBIDO
+PASS Ô£ô 9. POST /api/pedidos sin token ÔåÆ 401
+PASS Ô£ô 10. Token inv├ílido ÔåÆ 401
+PASS Ô£ô 11. Registro con role:"admin" ÔåÆ queda user (anti mass-assignment) ÔÇö rol real: user
+PASS Ô£ô 12. Email duplicado ÔåÆ 409
+PASS Ô£ô 13. Validaci├│n fallida ÔåÆ 422 con detalles por campo ÔÇö 5 campos inv├ílidos
+PASS Ô£ô 14. User crea direcci├│n de env├¡o ÔåÆ 201
+PASS Ô£ô 15. GET /api/direcciones ÔåÆ contiene la creada
+PASS Ô£ô 16. PUT /api/direcciones/:id parcial ÔåÆ 200
+PASS Ô£ô 17. PUT /api/carrito (sincronizaci├│n local) ÔåÆ 200 con 1 item
+PASS Ô£ô 18. GET /api/carrito ÔåÆ mismo item con precio del servidor
+PASS Ô£ô 19. POST /api/carrito/items ÔåÆ incrementa cantidad
+PASS Ô£ô 20. DELETE /api/carrito/items/:varianteId ÔåÆ quita el item
+PASS Ô£ô 21a. Confirmar pedido ÔåÆ 201 con correlativo ÔÇö pedido #1 (previo m├íx: 0)
+PASS Ô£ô 21b. Items con snapshot (sku, nombre, precio del servidor) ÔÇö REL-IMP-ORO x2 = $900
+PASS Ô£ô 21c. Totales del servidor (subtotal + env├¡o 10 + IVA 15%) ÔÇö subtotal $900 + env├¡o $10 + IVA $136.5 = $1046.5
+PASS Ô£ô 21d. Factura numerada 001-001-X con clave de acceso de 49 d├¡gitos ÔÇö 001-001-000000001, clave: 071220260100ÔÇª
+PASS Ô£ô 21e. Pago con tarjeta aprobado (pasarela simulada) ÔåÆ pedido pagado
+PASS Ô£ô 21f. Env├¡o con snapshot de la direcci├│n
+PASS Ô£ô 22. GET mis-pedidos contiene el pedido con items y factura
+PASS Ô£ô 23. Stock descontado en BD ÔÇö variante REL-IMP-ORO: 12 ÔåÆ 10
+PASS Ô£ô 24. Carrito del servidor vaciado tras el pedido
+PASS Ô£ô 25. Admin GET /api/pedidos ÔåÆ ve el pedido del user
+PASS Ô£ô 26. User GET /api/pedidos ÔåÆ 403
+PASS Ô£ô 26b. User cambia el estado de SU pedido ÔåÆ 403 (solo la tienda)
+PASS Ô£ô 27. User ve SU pedido por id ÔåÆ 200
+PASS Ô£ô 28. IDOR: otro usuario ve el pedido ajeno ÔåÆ 403 PROHIBIDO
+PASS Ô£ô 29. IDOR: user2 usa direcci├│n de user1 ÔåÆ 403
+PASS Ô£ô 30. Stock insuficiente ÔåÆ 409 REGLA_NEGOCIO ÔÇö Stock insuficiente: solo hay 1 unidades de "Producto Smoke Test" (REL-
+PASS Ô£ô 31. Pedido sin items ÔåÆ 422
+PASS Ô£ô 32. Admin cambia estado a preparando (+ historial)
+PASS Ô£ô 33. Admin despacha env├¡o ÔåÆ pedido enviado con gu├¡a
+PASS Ô£ô 34. Admin marca entregado ÔåÆ historial completo ÔÇö 4 entradas de historial
+PASS Ô£ô 35. Pedido con transferencia ÔåÆ pendiente (sin pago)
+PASS Ô£ô 35b. Dos facturas seguidas ÔåÆ secuencial consecutivo y sin repetir ÔÇö 001-001-000000001 ÔåÆ 001-001-000000002
+PASS Ô£ô 36. Admin confirma pago ÔåÆ pedido pagado
+PASS Ô£ô 37. User cancela su pedido ÔåÆ stock repuesto y pago reembolsado ÔÇö stock 0 ÔåÆ 1
+PASS Ô£ô 37b. Dos pedidos SIMULT├üNEOS sobre la ├║ltima unidad ÔåÆ pasa exactamente uno ÔÇö uno 201, otro 409 (REGLA_NEGOCIO)
+PASS Ô£ô 37c. Admin cancela un pedido ÔåÆ stock repuesto ÔÇö stock 0 ÔåÆ 1
+PASS Ô£ô 38. User agrega favorito ÔåÆ 201
+PASS Ô£ô 39. GET /api/favoritos ÔåÆ contiene el producto con variantes
+PASS Ô£ô 40. DELETE /api/favoritos/:productoId ÔåÆ 200
+PASS Ô£ô 41. POST /api/contacto p├║blico (sin sesi├│n) ÔåÆ 201
+PASS Ô£ô 42. User en bandeja de contacto ÔåÆ 403
+PASS Ô£ô 43. Admin ve la bandeja de mensajes
+PASS Ô£ô 44. Admin marca el mensaje como le├¡do
+PASS Ô£ô 45. Admin crea proveedor ÔåÆ 201
+PASS Ô£ô 46. RUC duplicado ÔåÆ 409
+PASS Ô£ô 47. Admin edita proveedor ÔåÆ 200
+PASS Ô£ô 48. User en /api/proveedores ÔåÆ 403
+PASS Ô£ô 49. Admin crea compra ÔåÆ 201 en borrador con totales del servidor ÔÇö compra #1: $15 + IVA $2.25 = $17.25
+PASS Ô£ô 50. Admin edita la compra en borrador ÔåÆ recalcula totales
+PASS Ô£ô 51. Compra borrador ÔåÆ ordenada
+PASS Ô£ô 52. Recepci├│n de la compra ÔåÆ stock +4 en BD y fecha de recepci├│n ÔÇö variante REL-IMP-ORO: 10 ÔåÆ 14
+PASS Ô£ô 53. Segunda recepci├│n ÔåÆ 409 (suma de stock EXACTAMENTE UNA vez) ÔÇö Transici├│n no permitida: de "recibida" a "recibida".
+PASS Ô£ô 53b. Editar una compra recibida ÔåÆ 409 (solo se edita en borrador)
+PASS Ô£ô 53c. Recibir una compra CANCELADA ÔåÆ 409 (nunca suma stock)
+PASS Ô£ô 54. Movimientos de inventario registran la compra (kardex)
+PASS Ô£ô 55. GET /api/inventario/stock-bajo ÔåÆ variantes a reponer ÔÇö 1 variantes en stock m├¡nimo
+PASS Ô£ô 56. Auditor├¡a registra el alta del producto smoke con usuario ÔÇö 1 filas de auditor├¡a (productos INSERT)
+PASS Ô£ô 57. GET /api/admin/parametros ÔåÆ IVA 15% y punto 001-001
+PASS Ô£ô 58. PUT /api/admin/parametros/:clave ÔåÆ 200
+PASS Ô£ô 59. Resumen del negocio ÔåÆ conteos de las 22 tablas del ER ÔÇö pedidos: 3, compras: 2, ventas: $1046.50
+PASS Ô£ô 60. /api/admin/usuarios sin passwordHash ÔÇö usuarios: 3
+PASS Ô£ô 61. Ruta inexistente ÔåÆ 404 con forma de error consistente
+PASS Ô£ô 62. Limpieza: DELETE del producto smoke ÔåÆ borrado L├ôGICO (tiene ventas) ÔÇö logico: true (el historial de pedido_items conserva la referencia)
+PASS Ô£ô 63. ?inactivos=true con token admin incluye los productos inactivos ÔÇö p├║blicos: 25, con inactivos: 26
+PASS Ô£ô 64. ?inactivos=true AN├ôNIMO se ignora (la lista p├║blica es de activos) ÔÇö 25 productos activos
+PASS Ô£ô 65. POST /api/auth/forgot-password ÔåÆ 200 con mensaje gen├®rico + token (solo desarrollo) ÔÇö token de 64 hex recibido (NO se imprime)
+PASS Ô£ô 66. Correo NO registrado ÔåÆ 200 con el MISMO mensaje (anti enumeraci├│n) ÔÇö sin datos del usuario en la respuesta
+PASS Ô£ô 67. reset-password con token inventado ÔåÆ 401 gen├®rico
+PASS Ô£ô 68. reset-password con token v├ílido ÔåÆ 200 y la nueva contrase├▒a funciona ÔÇö contrase├▒a restablecida y login correcto
+PASS Ô£ô 69. El token es de UN SOLO USO: reutilizarlo ÔåÆ 401
+PASS Ô£ô 70. La contrase├▒a ANTERIOR ya no sirve ÔåÆ 401
+
+=========================================
+RESULTADO: 81 PASS / 0 FAIL
+=========================================
+
+Evidencia guardada en: C:\Users\dario\Desktop\carresol-fullstack-main.1 - copia\docs\evidencias\smoke-test-local.txt (UTF-8)

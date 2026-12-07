@@ -16,6 +16,11 @@
     "db:seed": "prisma db seed",
     "db:reset": "node scripts/reset-confirmado.js",
     "test": "node scripts/smoke-test.js",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "coverage:unit": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "frontend": "node scripts/serve-frontend.js"
   },
   "prisma": {
@@ -32,5 +37,12 @@
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "prisma": "^6.19.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "vitest": "^5.1.2"
   }
 }

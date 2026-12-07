@@ -271,10 +271,12 @@ function validarSecretosSeed() {
   if (faltan.length) {
     throw new Error(`Faltan variables de seed en server/.env: ${faltan.join(', ')}. El seed no tiene contraseñas por defecto.`);
   }
+  // Se alinea con la política real de registro/login del backend (8-72
+  // caracteres); antes exigía 10 y rechazaba claves válidas para la API.
   const cortas = ['SEED_ADMIN_PASSWORD', 'SEED_USER_PASSWORD']
-    .filter((clave) => String(process.env[clave]).length < 10);
+    .filter((clave) => String(process.env[clave]).length < 8);
   if (cortas.length) {
-    throw new Error(`Las contraseñas de seed deben tener al menos 10 caracteres: ${cortas.join(', ')}.`);
+    throw new Error(`Las contraseñas de seed deben tener al menos 8 caracteres: ${cortas.join(', ')}.`);
   }
 }
 

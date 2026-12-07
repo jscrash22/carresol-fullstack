@@ -1,0 +1,55 @@
+# CI del RDA 3: lint, pruebas y build en cada push/PR.
+name: CI
+
+on:
+  push:
+    branches: [main, rda3-vue]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend (Vue)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Análisis estático
+        run: npm run lint
+      - name: Pruebas unitarias
+        run: npm test
+      - name: Build de producción
+        run: npm run build
+        env:
+          VITE_API_URL: https://carresol-api.onrender.com/api
+
+  backend:
+    name: Backend (Express)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Análisis estático
+        run: npm run lint
+      - name: Pruebas unitarias
+        run: npm run test:unit

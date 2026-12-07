@@ -9,6 +9,7 @@
 import { prisma } from './db.js';
 import { Prisma } from '@prisma/client';
 import { ApiError, CODIGOS } from '../utils/respuestas.js';
+import { calcularTotales } from '../utils/calcularTotales.js';
 import { TX_LARGA } from '../utils/transaccion.js';
 import crypto from 'node:crypto';
 
@@ -262,9 +263,7 @@ export async function crearPedido(usuarioId, body) {
         subtotal: subtotalLinea,
       };
     });
-    const baseImponible = subtotal.add(costoEnvio);
-    const ivaValor = baseImponible.mul(ivaPct).div(100);
-    const total = baseImponible.add(ivaValor);
+    const { ivaValor, total } = calcularTotales({ subtotal, costoEnvio, ivaPorcentaje: ivaPct });
 
     // 7) Descuento de stock condicional y atómico (condición de carrera evitada)
     for (const linea of lineas) {

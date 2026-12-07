@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>RDA3 Carresol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --dorado: #b8860b; --dorado-claro: #d4af37; --negro: #1a1a1a; --gris: #e0d6c2; --roto: #fdfaf5; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Poppins', Arial, sans-serif; color: var(--negro); font-size: 10.5pt; line-height: 1.55; margin: 0; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; color: #0d0d0d; }
+    h1 { font-size: 24pt; margin: 0 0 8pt; }
+    h2 { font-size: 16pt; border-bottom: 2px solid var(--dorado-claro); padding-bottom: 3pt; margin: 18pt 0 8pt; }
+    h3 { font-size: 12pt; margin: 12pt 0 4pt; color: #6b4d06; }
+    p { margin: 0 0 7pt; }
+    ul, ol { margin: 0 0 8pt 16pt; padding: 0; }
+    li { margin-bottom: 3pt; }
+    table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; }
+    caption { text-align: left; font-weight: 600; color: #8b6508; padding: 2pt 0; }
+    th, td { border: 1px solid var(--gris); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+    th { background: var(--roto); }
+    code, pre { font-family: Consolas, monospace; font-size: 8.6pt; }
+    pre { background: #0d0d0d; color: #ece7dc; padding: 8pt; border-radius: 6pt; white-space: pre-wrap; }
+    figure { margin: 8pt 0 12pt; page-break-inside: avoid; }
+    figure img { width: 100%; border: 1px solid var(--gris); border-radius: 4pt; }
+    figcaption { font-size: 8.5pt; color: #666; margin-top: 3pt; }
+    .portada { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+    .portada .marca { font-family: 'Playfair Display', serif; color: var(--dorado); font-size: 30pt; font-weight: 700; }
+    .portada .subtitulo { color: #6b4d06; font-size: 13pt; margin-top: 4pt; }
+    .portada .linea { width: 60mm; height: 2px; background: var(--dorado-claro); margin: 14pt auto; }
+    .portada .datos { margin-top: 18pt; font-size: 11pt; }
+    .portada .enlaces { margin-top: 24pt; font-size: 9.5pt; color: #444; }
+    .portada .nota { margin-top: 40pt; font-size: 8.5pt; color: #777; }
+    .seccion { page-break-before: always; }
+    .no-romper { page-break-inside: avoid; }
+    .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+    .caja { background: var(--roto); border-left: 4px solid var(--dorado); padding: 7pt 9pt; border-radius: 4pt; margin: 8pt 0; font-size: 9.6pt; }
+    .caja-error { border-left-color: #b00020; background: #fdeef0; }
+    .caja-exito { border-left-color: #1e7e34; background: #eef8f0; }
+    .chico { font-size: 8.6pt; color: #666; }
+    .badge { display: inline-block; background: var(--dorado); color: #fff; border-radius: 999px; padding: 1pt 7pt; font-size: 8pt; font-weight: 600; }
+    .metricas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 8pt 0; }
+    .metrica { border: 1px solid var(--gris); border-radius: 5pt; padding: 6pt; text-align: center; background: var(--roto); }
+    .metrica b { display: block; font-size: 15pt; color: #8b6508; font-family: 'Playfair Display', serif; }
+    .metrica span { font-size: 8pt; color: #555; }
+    .indice li { margin-bottom: 2pt; }
+  </style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<div class="portada">
+  <div class="marca">💎 Carresol</div>
+  <div class="subtitulo">Joyería de lujo · Frontend Vue 3 + API Express</div>
+  <div class="linea"></div>
+  <h1>Reto de Desempeño Académico 3</h1>
+  <p style="font-size:12pt; color:#444">Frontend moderno con Vue 3, seguridad OWASP, pruebas, optimización, logging y despliegue en la nube</p>
+  <div class="datos">
+    <p><strong>Estudiante:</strong> [COMPLETAR: Apellido, Nombre]</p>
+    <p><strong>Paralelo:</strong> [COMPLETAR] · <strong>Docente:</strong> [COMPLETAR]</p>
+    <p><strong>Materia:</strong> Desarrollo de Plataformas · <strong>Fecha:</strong> Diciembre 2026</p>
+  </div>
+  <div class="enlaces">
+    <p>Repositorio: https://github.com/jscrash22/carresol-fullstack</p>
+    <p>Frontend: https://carresol.netlify.app · API: https://carresol-api.onrender.com</p>
+  </div>
+  <p class="nota">Tienda de demostración académica: pedidos y pagos simulados. Este documento no contiene credenciales ni secretos.</p>
+</div>
+
+<!-- ============================ ÍNDICE ============================ -->
+<section>
+  <h2>Contenido</h2>
+  <ol class="indice">
+    <li>Descripción general del sistema</li>
+    <li>Arquitectura utilizada</li>
+    <li>Evidencia de seguridad (OWASP)</li>
+    <li>Evidencia de pruebas y calidad</li>
+    <li>Optimización de rendimiento</li>
+    <li>Despliegue y capturas</li>
+    <li>Manual de usuario (resumen)</li>
+    <li>Reflexión final</li>
+    <li>Anexos: matriz de requisitos, enlaces y glosario</li>
+  </ol>
+  <div class="caja">
+    <strong>Cómo leer este documento:</strong> cada afirmación remite a una evidencia real guardada
+    en <code>docs/evidencias/rda3/</code>. Las cifras de pruebas y análisis fueron ejecutadas en
+    el repositorio; no hay resultados inventados.
+  </div>
+</section>
+
+<!-- ============================ 1. DESCRIPCIÓN ============================ -->
+<section class="seccion">
+  <h2>1. Descripción general del sistema</h2>
+  <p><strong>Problema:</strong> una joyería necesita vender en línea con catálogo de variantes
+    (material y medida), carrito, pedidos, facturación simulada, inventario y administración,
+    manteniendo la seguridad de los datos del cliente.</p>
+  <p><strong>Usuarios y roles:</strong></p>
+  <ul>
+    <li><strong>Cliente (<code>user</code>):</strong> explora, marca favoritos, compra, gestiona direcciones y pedidos.</li>
+    <li><strong>Administrador (<code>admin</code>):</strong> gestiona productos, pedidos, compras, proveedores, inventario, usuarios, mensajes, parámetros y auditoría.</li>
+    <li><strong>Invitado:</strong> catálogo, carrito y favoritos locales.</li>
+  </ul>
+  <h3>Módulos</h3>
+  <table>
+    <tr><th>Módulo</th><th>Qué incluye</th></tr>
+    <tr><td>Catálogo</td><td>25 productos sembrados, 6 categorías de filtro, búsqueda, destacados, paginación de 8, detalle con variantes y stock real.</td></tr>
+    <tr><td>Compra</td><td>Carrito por variante, favoritos híbridos, checkout por pasos con borrador, pedidos, factura y envío simulados.</td></tr>
+    <tr><td>Cuenta</td><td>Registro/login/recuperación, direcciones CRUD, mis pedidos con cancelación.</td></tr>
+    <tr><td>Administración</td><td>11 pestañas: resumen, productos (CRUD con variantes e imágenes), categorías/materiales, pedidos, usuarios, proveedores, compras, inventario, mensajes, parámetros y auditoría.</td></tr>
+    <tr><td>Soporte</td><td>Contacto, logs de errores del cliente con <code>X-Request-Id</code>, health check, keepalive.</td></tr>
+  </table>
+  <h3>Modelo de datos (resumen)</h3>
+  <p>24 modelos Prisma sobre PostgreSQL: usuarios y roles, direcciones, categorías, materiales,
+    productos y variantes, carrito y favoritos, pedidos con items (snapshots), pagos, facturas,
+    envíos e historial, proveedores y compras, movimientos de inventario, mensajes de contacto,
+    parámetros y auditoría automática. Diagrama completo:
+    <code>docs/diagrama_er_joyeria.pdf</code>.</p>
+</section>
+
+<!-- ============================ 2. ARQUITECTURA ============================ -->
+<section class="seccion">
+  <h2>2. Arquitectura utilizada</h2>
+  <h3>Cliente-servidor</h3>
+  <pre>
+ Navegador (Vue 3 SPA, Netlify)
+   componentes → stores Pinia → servicios → Axios (http.js)
+        │  HTTPS + JWT Bearer + JSON
+        ▼
+ API Express (Render)  →  middleware (helmet, CORS, auth, validadores, rate limit)
+        │                        →  controladores → modelos
+        ▼
+ Prisma  →  PostgreSQL (Supabase)
+  </pre>
+  <h3>Capas del frontend</h3>
+  <ul>
+    <li><strong>Vistas y componentes:</strong> solo pintan y emiten eventos; accesibles (ARIA, foco, teclado).</li>
+    <li><strong>Stores (Pinia):</strong> auth, config, catálogo (caché SWR), carrito por variante, favoritos híbridos, checkout, direcciones, pedidos y UI.</li>
+    <li><strong>Servicios:</strong> una función por operación de API; ningún componente llama a Axios directamente.</li>
+    <li><strong>http.js:</strong> instancia única con interceptores (token, <code>ApiError</code>, 401, reintentos GET, dedupe).</li>
+    <li><strong>Utils:</strong> almacenamiento (con fallback en memoria), JWT, validadores, formato, imágenes y stock.</li>
+  </ul>
+  <h3>Justificación de tecnologías</h3>
+  <table>
+    <tr><th>Tecnología</th><th>Por qué</th></tr>
+    <tr><td>Vue 3 + Vite</td><td>Exigido por el reto; Composition API y build rápido con code splitting.</td></tr>
+    <tr><td>Vue Router 4</td><td>Rutas reales, guards por meta (auth/rol/invitado), deep links con history mode.</td></tr>
+    <tr><td>Pinia</td><td>Estado por dominio, simple de probar y exigido por el reto.</td></tr>
+    <tr><td>Axios</td><td>Interceptores centralizados, cancelación con AbortSignal y errores tipados.</td></tr>
+    <tr><td>Bootstrap 5</td><td>Grid y utilidades exigidas, personalizadas con el tema Carresol (blanco/dorado).</td></tr>
+    <tr><td>Vitest</td><td>Equivalente de Jest en Vite: misma API, comparte configuración y es rápido.</td></tr>
+  </table>
+  <p class="chico">Documento completo: <code>docs/ARQUITECTURA_FRONTEND.md</code>.</p>
+</section>
+
+<!-- ============================ 3. SEGURIDAD ============================ -->
+<section class="seccion">
+  <h2>3. Evidencia de seguridad (OWASP Top 10)</h2>
+  <p>La validación del cliente es UX; <strong>la autoridad es el servidor</strong>. Pruebas:
+    14 comprobaciones en <code>seguridad.txt</code> y 84 del smoke test.</p>
+
+  <h3>A01 · Control de acceso roto (IDOR, roles, CORS)</h3>
+  <p><strong>Dónde:</strong> <code>/api/direcciones/:id</code>, <code>/api/pedidos/:id</code>, <code>/api/admin/**</code>.
+    <strong>Mitigación:</strong> <code>authRequired</code> + <code>requireRole('admin')</code>
+    (<code>server/middleware/auth.js</code>), verificación de dueño en los modelos, rol nunca desde el body
+    (<code>authController.js</code>) y CORS con lista blanca (<code>server/app.js</code>).
+    <strong>Prueba:</strong> user → ruta admin = 403; IDOR entre cuentas = 403/404; CORS ajeno rechazado.</p>
+
+  <h3>A03 · Inyección / XSS</h3>
+  <p><strong>Dónde:</strong> formularios y datos de la API. <strong>Mitigación:</strong> Vue escapa por
+    defecto, <code>v-html</code> prohibido con ESLint en error (no hay usos), <code>urlSegura()</code> bloquea
+    <code>javascript:</code>, <code>express-validator</code> con <code>escape()</code> en el backend y consultas
+    parametrizadas de Prisma. <strong>Prueba:</strong> un <code>&lt;script&gt;</code> enviado al contacto se
+    guarda como texto escapado (<code>seguridad.txt</code> 8).</p>
+
+  <h3>A05 · Mala configuración de seguridad</h3>
+  <p><strong>Mitigación:</strong> Helmet explícito y <code>x-powered-by</code> apagado, CORS sin comodín,
+    body limitado a 64 kb, errores sin stacktrace, CSP y cabeceras en Netlify. <strong>Prueba:</strong>
+    cabeceras verificadas en producción; payload de 70 kb → 413.</p>
+
+  <h3>A06 · Componentes vulnerables</h3>
+  <p><code>npm audit</code> en front y back. Lo que queda son dependencias de desarrollo
+    (<code>@vue/test-utils</code> y CLI de Prisma) cuyo arreglo exige cambios mayores; se documenta.</p>
+
+  <h3>A07 · Fallos de identificación y autenticación</h3>
+  <p>JWT HS256 con expiración, bcrypt con rondas configurables, rate limit en login/registro/reset,
+    mensajes genéricos anti-enumeración, política de contraseña visible y compartida con el servidor,
+    token en <code>sessionStorage</code> y comprobación de <code>exp</code> antes de llamar a la API.
+    Recuperación con token hasheado, 30 min y un solo uso.</p>
+
+  <h3>A09 · Logging y monitoreo insuficientes</h3>
+  <p><code>X-Request-Id</code> por petición en logs y errores; logger del cliente con deduplicación
+    (5/min) que envía a <code>POST /api/logs/cliente</code> (rate limit y validación estricta),
+    visible en los logs de Render. Nunca registra tokens, contraseñas ni datos personales.</p>
+
+  <div class="caja caja-exito">
+    <strong>Cabeceras en producción (verificadas):</strong> CSP, <code>X-Content-Type-Options: nosniff</code>,
+    <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>,
+    <code>Permissions-Policy</code> y caché de assets. Escaneo de secretos: 0 fugas en 227 archivos.
+  </div>
+</section>
+
+<!-- ============================ 4. PRUEBAS ============================ -->
+<section class="seccion">
+  <h2>4. Evidencia de pruebas y calidad</h2>
+  <div class="metricas">
+    <div class="metrica"><b>142</b><span>Vitest frontend</span></div>
+    <div class="metrica"><b>35</b><span>Vitest backend</span></div>
+    <div class="metrica"><b>6/6</b><span>E2E Playwright</span></div>
+    <div class="metrica"><b>84</b><span>Smoke E2E PASS</span></div>
+  </div>
+  <h3>Pruebas unitarias y de componente (Vitest)</h3>
+  <p>Frontend (29 archivos): almacenamiento con fallback y JSON inválido, JWT, interceptores
+    Axios (401/422/red/reintentos/dedupe), logger, validadores, formato, imágenes, stock,
+    stores (auth, carrito, favoritos, catálogo, config, checkout, direcciones, UI), guards
+    del router y componentes clave (<code>BaseModal</code>, <code>FormField</code>,
+    <code>ProductCard</code>, <code>VariantSelector</code>, <code>BasePagination</code>,
+    login/registro con errores, <code>AddressForm</code>, <code>PedidoCard</code>,
+    <code>EditorVariantes</code>, <code>EditorImagenes</code>, <code>ProductForm</code>).</p>
+  <p>Backend (7 archivos): respuestas y códigos, errorHandler (500 sin stack, Prisma P2002,
+    413, P2034, 404), middleware auth (sin token, inválido, expirado, inactivo, rol, firma),
+    validadores puros (cédula, URL de imagen), requestId, cacheControl y cálculo de totales.</p>
+  <p><strong>Cobertura:</strong> frontend 43,7 % global (94 % en utils, stores y servicios
+    prioritarios cubiertos) y backend 64,1 % del alcance medido. Evidencias:
+    <code>cobertura.txt</code> y <code>cobertura-backend.txt</code>.</p>
+
+  <h3>ESLint antes/después</h3>
+  <table>
+    <tr><th>Momento</th><th>Errores</th><th>Advertencias</th></tr>
+    <tr><td>Antes (código recién migrado)</td><td>0</td><td>183</td></tr>
+    <tr><td>Después (reglas aplicadas y correcciones)</td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
+  </table>
+  <p class="chico">Salidas reales en <code>docs/evidencias/rda3/eslint-backend.txt</code> y en los archivos de fase del frontend.</p>
+
+  <h3>E2E (Playwright, headless)</h3>
+  <ol>
+    <li>Catálogo público y detalle con variantes.</li>
+    <li>Cliente sin rol admin → /admin muestra 403.</li>
+    <li>Admin: CRUD completo de producto (crear, editar, eliminar).</li>
+    <li>Flujo de compra: carrito → login → checkout → pedido → mi cuenta.</li>
+    <li>Sesión eliminada → ruta protegida redirige al login.</li>
+    <li>Observabilidad: consola sin errores y almacenamiento sin secretos.</li>
+  </ol>
+  <p>Salida: <code>e2e-vue.txt</code> · capturas <code>e2e-01..09</code> en <code>docs/evidencias/rda3/capturas/</code>.</p>
+
+  <h3>Depuración con herramientas del navegador</h3>
+  <p>Red, consola y almacenamiento capturados con Playwright (equivalente sin interfaz a DevTools);
+    traces reproducibles con <code>npx playwright show-trace</code>. Siete casos reales
+    documentados (Vite 8 manualChunks, foco del modal, fallback de storage, imágenes 404 en rutas
+    anidadas, <code>alt</code> vs <code>altText</code>, localizador E2E, timeout de cobertura) en
+    <code>docs/DEPURACION_RDA3.md</code>.</p>
+</section>
+
+<!-- ============================ 5. RENDIMIENTO ============================ -->
+<section class="seccion">
+  <h2>5. Optimización de rendimiento</h2>
+  <p>Build de producción: JS inicial <strong>≈ 74,5 kB gzip</strong>
+    (<code>index 11,5 + vue 41,4 + axios 21,7</code>), muy por debajo del objetivo de 200 kB.
+    El panel admin, checkout, cuenta, auth y detalle viven en chunks separados con carga perezosa.</p>
+  <table>
+    <caption>Lighthouse (móvil, servidor local; este equipo es un entorno virtual lento)</caption>
+    <tr><th>Configuración</th><th>Rendimiento</th><th>Accesibilidad</th><th>Buenas prácticas</th><th>SEO</th></tr>
+    <tr><td>Antes (MVC del Reto 2)</td><td>72</td><td>100</td><td>96</td><td>100</td></tr>
+    <tr><td>Después (Vue 3)</td><td>51</td><td>100</td><td>100</td><td>100</td></tr>
+  </table>
+  <p>Aplicado: lazy routes y paneles, <code>manualChunks</code>, imágenes con lazy/async/width/height,
+    preconnect y <code>display=swap</code>, caché SWR del catálogo, dedupe de GET, debounce de 300 ms,
+    cancelación y paginación de 8.</p>
+  <div class="caja caja-error">
+    <strong>Honestidad sobre la métrica:</strong> el TBT en este equipo es anómalo (los long tasks son
+    la evaluación de Axios y Vue en una CPU muy lenta); el frontend legacy pesa menos JS y por eso
+    puntúa más aquí. No se alcanzó Rendimiento ≥ 85 localmente: queda documentado el motivo y
+    pendiente la medición en la URL pública con hardware normal.
+  </div>
+</section>
+
+<!-- ============================ 6. DESPLIEGUE ============================ -->
+<section class="seccion">
+  <h2>6. Despliegue y capturas</h2>
+  <table>
+    <tr><th>Pieza</th><th>Proveedor</th><th>URL</th></tr>
+    <tr><td>Frontend Vue</td><td>Netlify (sitio <code>carresol</code>)</td><td>https://carresol.netlify.app</td></tr>
+    <tr><td>API</td><td>Render (<code>carresol-api</code>)</td><td>https://carresol-api.onrender.com</td></tr>
+    <tr><td>Base de datos</td><td>Supabase (PostgreSQL)</td><td>Panel privado del estudiante</td></tr>
+  </table>
+  <ul>
+    <li>Variables: <code>VITE_API_URL</code> en el build del frontend; las del backend en Render
+      (<code>CORS_ORIGIN</code> actualizado con el origen de Netlify). Los valores sensibles no se muestran.</li>
+    <li>GitHub Pages retirado: <code>pages.yml</code> archivado en <code>docs/legacy/</code>.</li>
+    <li>CI en GitHub Actions: <code>ci.yml</code> ejecuta lint, pruebas y build del frontend y lint + pruebas del backend.</li>
+    <li>Keepalive diario de API y frontend.</li>
+  </ul>
+  <h3>Pruebas en producción</h3>
+  <ul>
+    <li>Sitio y ruta profunda <code>/catalogo</code> → 200 (SPA fallback).</li>
+    <li>Cabeceras de seguridad verificadas; assets con caché inmutable.</li>
+    <li>CORS desde <code>https://carresol.netlify.app</code> permitido; desde otro origen rechazado.</li>
+    <li>Catálogo real (26 productos) y E2E de producción (solo lectura) en verde.</li>
+    <li>Arranque en frío de Render documentado (primera petición ~23 s, luego 300 ms).</li>
+  </ul>
+  <figure>
+    <img src="../evidencias/rda3/capturas/prod-01-inicio.png" alt="Portada del sitio desplegado en Netlify" />
+    <figcaption>Figura 1. Portada del sitio real en https://carresol.netlify.app.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidencias/rda3/capturas/prod-02-catalogo.png" alt="Catálogo cargado desde la API real" />
+    <figcaption>Figura 2. Catálogo servido por la API de Render, con filtros y paginación.</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidencias/rda3/capturas/e2e-04-admin-producto-creado.png" alt="Panel admin tras crear un producto" />
+    <figcaption>Figura 3. CRUD del admin (producto de prueba creado por el E2E).</figcaption>
+  </figure>
+  <figure>
+    <img src="../evidencias/rda3/capturas/e2e-08-pedido-confirmado.png" alt="Confirmación de pedido con factura simulada" />
+    <figcaption>Figura 4. Pedido confirmado: totales recalculados por el servidor y factura simulada.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================ 7. MANUAL ============================ -->
+<section class="seccion">
+  <h2>7. Manual de usuario (resumen)</h2>
+  <h3>Cliente</h3>
+  <ol>
+    <li>Explora el catálogo, filtra por categoría, busca y pagina.</li>
+    <li>Abre un producto, elige material y medida, ajusta la cantidad y agrégalo al carrito.</li>
+    <li>Regístrate o inicia sesión. Carrito y favoritos se sincronizan con tu cuenta.</li>
+    <li>Finaliza la compra en tres pasos: dirección, pago/facturación y confirmación.</li>
+    <li>En <strong>Mi cuenta</strong> gestiona direcciones, revisa el detalle de tus pedidos y cancélalos si aún no están en camino.</li>
+  </ol>
+  <h3>Administrador</h3>
+  <ol>
+    <li>Entra con una cuenta admin y abre <strong>Administración</strong>.</li>
+    <li>En <strong>Productos</strong> crea/edita con variantes e imágenes, o elimina (lógico si hubo ventas).</li>
+    <li>Gestiona pedidos (estado, pago, envío), compras (recibir repone stock), proveedores, inventario, mensajes, usuarios, parámetros y auditoría.</li>
+  </ol>
+  <p>Detalle completo con capturas: <code>docs/MANUAL_USUARIO.md</code>.</p>
+</section>
+
+<!-- ============================ 8. REFLEXIÓN ============================ -->
+<section class="seccion">
+  <h2>8. Reflexión final</h2>
+  <p>Pasar del frontend MVC nativo a Vue 3 fue lo más costoso. No era solo la sintaxis: era
+    pensar en componentes, estado compartido y dónde vive cada decisión. La separación
+    componentes → stores → servicios → Axios fue la que más me ayudó: cuando la respeté, los
+    errores eran fáciles de ubicar.</p>
+  <p>Vue protege por defecto (escapa interpolaciones, maneja listas con <code>:key</code>,
+    facilita formularios accesibles), pero aprendí que la seguridad no viene del framework:
+    viene del servidor que autoriza, de validar otra vez, de CORS con lista blanca y de no
+    confiar en el precio que manda el navegador.</p>
+  <p>Las pruebas me cambiaron la forma de trabajar: escribir la prueba que falla me hizo
+    encontrar bugs reales (el modal que no atrapaba el foco al nacer abierto, el fallback de
+    almacenamiento que leía del storage roto, imágenes 404 en rutas anidadas). Verlos fallar
+    y después pasar es la mejor evidencia de que algo funciona.</p>
+  <p>El despliegue también enseñó: Netlify + Render + Supabase, variables en su lugar y
+    orígenes autorizados explícitamente; el arranque en frío de Render mostró que la espera
+    también es parte de la experiencia de usuario.</p>
+  <p>Si pudiera hacerlo distinto: probaría antes el flujo completo en un navegador real,
+    documentaría cada decisión en el mismo commit y evitaría medir rendimiento en un equipo
+    tan lento. Pendientes: autoalojar fuentes (CLS), conectar Netlify al repositorio y ampliar
+    la cobertura de las vistas del admin.</p>
+  <p class="chico">Texto completo con espacio para personalizar: <code>docs/REFLEXION_FINAL.md</code>.</p>
+</section>
+
+<!-- ============================ 9. ANEXOS ============================ -->
+<section class="seccion">
+  <h2>9. Anexos</h2>
+  <h3>9.1 Matriz de requisitos RDA 3 ↔ evidencia</h3>
+  <table>
+    <tr><th>Requisito</th><th>Evidencia</th></tr>
+    <tr><td>Frontend exclusivamente Vue 3</td><td><code>frontend/</code>; MVC archivado en <code>docs/legacy/frontend-reto2/</code></td></tr>
+    <tr><td>Arquitectura por componentes y rutas protegidas</td><td><code>frontend/src/components/**</code>, <code>router/index.js</code>, <code>guards.spec.js</code></td></tr>
+    <tr><td>CRUD completo conectado</td><td>Admin de productos/direcciones/etc.; E2E test 3</td></tr>
+    <tr><td>Pinia + composables</td><td><code>frontend/src/stores/**</code>, <code>composables/**</code></td></tr>
+    <tr><td>Errores y mensajes claros</td><td><code>services/http.js</code> (<code>ApiError</code>), <code>AlertBanner</code></td></tr>
+    <tr><td>Diseño Bootstrap profesional</td><td><code>assets/styles/theme.css</code>; Lighthouse accesibilidad 100</td></tr>
+    <tr><td>JWT, roles, CORS, validación, errores</td><td><code>server/middleware/**</code>, <code>server/app.js</code></td></tr>
+    <tr><td>≥ 3 riesgos OWASP</td><td><code>docs/SEGURIDAD_RDA3.md</code> (6 riesgos) + <code>seguridad.txt</code></td></tr>
+    <tr><td>Axios + formularios + CRUD E2E</td><td><code>frontend/e2e/</code>, <code>e2e-vue.txt</code></td></tr>
+    <tr><td>Vitest + cobertura + ESLint 0</td><td><code>cobertura.txt</code>, <code>cobertura-backend.txt</code>, <code>eslint-backend.txt</code></td></tr>
+    <tr><td>Depuración del navegador</td><td><code>docs/DEPURACION_RDA3.md</code> + traces</td></tr>
+    <tr><td>Optimización medida y refactor</td><td><code>rendimiento-antes-despues.md</code></td></tr>
+    <tr><td>Despliegue + variables + logging + producción</td><td>https://carresol.netlify.app · <code>produccion.txt</code> · <code>produccion-e2e.txt</code></td></tr>
+    <tr><td>PDF, guion y manual</td><td>Este documento · <code>docs/GUION_DEFENSA.md</code> · <code>docs/MANUAL_USUARIO.md</code></td></tr>
+    <tr><td>Smoke 81+ sin regresiones</td><td>84 PASS (<code>fase9-smoke.txt</code>)</td></tr>
+  </table>
+
+  <h3>9.2 Enlaces</h3>
+  <ul>
+    <li>Repositorio: https://github.com/jscrash22/carresol-fullstack</li>
+    <li>Frontend: https://carresol.netlify.app</li>
+    <li>API: https://carresol-api.onrender.com/api/health</li>
+  </ul>
+
+  <h3>9.3 Glosario</h3>
+  <table>
+    <tr><th>Término</th><th>Definición</th></tr>
+    <tr><td>SPA</td><td>Aplicación de una sola página: el router cambia vistas sin recargar.</td></tr>
+    <tr><td>JWT</td><td>Token firmado con header, payload y firma; aquí HS256 con expiración.</td></tr>
+    <tr><td>Pinia</td><td>Gestor de estado global de Vue por dominios.</td></tr>
+    <tr><td>Guard</td><td>Función que decide si se puede entrar a una ruta.</td></tr>
+    <tr><td>CORS</td><td>Regla del navegador para peticiones entre orígenes distintos.</td></tr>
+    <tr><td>XSS</td><td>Inyección de scripts en la página; se evita escapando y con CSP.</td></tr>
+    <tr><td>IDOR</td><td>Acceso a recursos ajenos cambiando un identificador.</td></tr>
+    <tr><td>SWR</td><td>Stale-while-revalidate: pintar la copia y refrescar en segundo plano.</td></tr>
+    <tr><td>TBT</td><td>Total Blocking Time: tiempo de bloqueo del hilo principal.</td></tr>
+    <tr><td>CLS</td><td>Desplazamiento acumulado del layout.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

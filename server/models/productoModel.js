@@ -167,7 +167,7 @@ async function categoriaPorRef(ref) {
   return cat;
 }
 
-async function materialValido(materialId, idProducto) {
+async function materialValido(materialId, _idProducto) {
   const m = await prisma.material.findUnique({ where: { id: materialId } });
   if (!m || !m.activo) {
     throw new ApiError(CODIGOS.VALIDACION, `El material con id ${materialId} no existe.`);

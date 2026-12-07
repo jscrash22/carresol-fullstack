@@ -60,3 +60,11 @@ export const limiteContacto = limite({
   maximoLlamadas: 10,
   mensaje: 'Demasiados mensajes de contacto. Espera una hora y vuelve a intentar.',
 });
+
+// Logs del navegador: límite propio para no inundar los logs de Render.
+export const limiteLogsCliente = limite({
+  nombre: 'RATE_LOGS_MAX',
+  ventanaMs: QUINCE_MIN,
+  maximoLlamadas: 30,
+  mensaje: 'Demasiados logs desde esta IP. Espera un momento y vuelve a intentar.',
+});

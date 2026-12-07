@@ -4,8 +4,7 @@
 //   node scripts/escanear-secretos.js                 -> archivos versionados (git ls-files)
 //   node scripts/escanear-secretos.js <directorio>    -> árbol extraído del zip
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
