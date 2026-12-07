@@ -157,3 +157,28 @@ test('5. sesión eliminada → ruta protegida redirige al login', async ({ page 
   await page.goto('/checkout')
   await expect(page).toHaveURL(/\/login/)
 })
+
+test('7. móvil: el menú ☰ carga cerrado, abre y se cierra al navegar', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/contacto')
+
+  const boton = page.locator('.btn-hamburguesa')
+  const menu = page.locator('#menu-principal')
+
+  await expect(boton).toBeVisible()
+  await expect(boton).toHaveAttribute('aria-expanded', 'false')
+  await expect(menu).toBeHidden()
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+  ).toBe(true)
+
+  await boton.click()
+  await expect(boton).toHaveAttribute('aria-expanded', 'true')
+  await expect(menu).toBeVisible()
+  await page.screenshot({ path: `${CAPTURAS}/movil-despues-e2e-375-menu-abierto.png` })
+
+  await menu.getByRole('link', { name: 'Catálogo' }).click()
+  await expect(page).toHaveURL(/\/catalogo/)
+  await expect(menu).toBeHidden()
+  await expect(boton).toHaveAttribute('aria-expanded', 'false')
+})
