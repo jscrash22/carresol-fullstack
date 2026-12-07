@@ -1,9 +1,15 @@
+<script>
+// Estado compartido entre todas las instancias del modal (ámbito de módulo).
+let bloqueosAbiertos = 0
+</script>
+
 <script setup>
 // Modal accesible reutilizable:
 //  - foco atrapado dentro del diálogo (Tab / Shift+Tab)
 //  - cierra con Esc, clic en el fondo y botón ✕ (≥ 44×44 px, aria-label)
 //  - devuelve el foco al disparador al cerrar
-import { nextTick, ref, watch } from 'vue'
+//  - el bloqueo de scroll del body se libera al cerrar Y al desmontarse
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = defineProps({
   abierto: { type: Boolean, default: false },
@@ -14,6 +20,24 @@ const emit = defineEmits(['cerrar'])
 
 const contenedor = ref(null)
 let disparador = null
+
+// Bloqueo de scroll compartido entre modales: se cuenta porque puede haber más
+// de uno abierto y solo se libera cuando no queda ninguno. Al desmontarse un
+// modal abierto (p. ej. al navegar desde el panel de favoritos) también se libera.
+let tieneBloqueo = false
+let desmontado = false
+
+function bloquearScroll() {
+  bloqueosAbiertos += 1
+  tieneBloqueo = true
+  document.body.classList.add('modal-abierto')
+}
+
+function liberarScroll() {
+  bloqueosAbiertos = Math.max(0, bloqueosAbiertos - 1)
+  tieneBloqueo = false
+  if (bloqueosAbiertos === 0) document.body.classList.remove('modal-abierto')
+}
 
 function enfocables() {
   if (!contenedor.value) return []
@@ -58,20 +82,29 @@ watch(
   async (abierto) => {
     if (abierto) {
       disparador = document.activeElement
+      // Bloqueo y listener síncronos: si el modal se desmonta antes del
+      // nextTick (navegación inmediata) no queda nada colgado.
+      if (!tieneBloqueo) bloquearScroll()
+      document.addEventListener('keydown', alEscape, true)
       await nextTick()
-      document.body.classList.add('modal-abierto')
+      if (desmontado || !props.abierto) return
       const foco = contenedor.value?.querySelector('[data-foco]') ?? enfocables()[0] ?? contenedor.value
       foco?.focus()
-      document.addEventListener('keydown', alEscape, true)
     } else {
       document.removeEventListener('keydown', alEscape, true)
-      document.body.classList.remove('modal-abierto')
+      if (tieneBloqueo) liberarScroll()
       if (disparador?.isConnected) disparador.focus()
       disparador = null
     }
   },
   { immediate: true },
 )
+
+onBeforeUnmount(() => {
+  desmontado = true
+  document.removeEventListener('keydown', alEscape, true)
+  if (tieneBloqueo) liberarScroll()
+})
 </script>
 
 <template>

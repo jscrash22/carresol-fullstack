@@ -27,12 +27,14 @@ describe('BaseModal', () => {
     expect(wrapper.emitted('cerrar')).toHaveLength(1)
     await wrapper.find('[role="dialog"]').trigger('click')
     expect(wrapper.emitted('cerrar')).toHaveLength(2)
+    wrapper.unmount()
   })
 
   it('no cierra al hacer clic dentro del panel', async () => {
     const wrapper = montar()
     await wrapper.find('.modal-carresol__panel').trigger('click')
     expect(wrapper.emitted('cerrar')).toBeUndefined()
+    wrapper.unmount()
   })
 
   it('devuelve el foco al disparador al cerrar', async () => {
@@ -43,5 +45,25 @@ describe('BaseModal', () => {
     await wrapper.setProps({ abierto: false })
     expect(document.activeElement).toBe(disparador)
     disparador.remove()
+  })
+
+  it('al desmontarse abierto libera el bloqueo de scroll del body', async () => {
+    const wrapper = montar()
+    await wrapper.vm.$nextTick()
+    expect(document.body.classList.contains('modal-abierto')).toBe(true)
+
+    wrapper.unmount()
+    expect(document.body.classList.contains('modal-abierto')).toBe(false)
+  })
+
+  it('mantiene el bloqueo mientras quede otro modal abierto', () => {
+    const primero = montar()
+    const segundo = montar()
+
+    primero.unmount()
+    expect(document.body.classList.contains('modal-abierto')).toBe(true)
+
+    segundo.unmount()
+    expect(document.body.classList.contains('modal-abierto')).toBe(false)
   })
 })
