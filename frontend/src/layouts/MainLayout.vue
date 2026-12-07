@@ -1,13 +1,15 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
-import CartPanel from '@/components/carrito/CartPanel.vue'
-import FavoritesPanel from '@/components/carrito/FavoritesPanel.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useCarritoStore } from '@/stores/carrito'
 import { useFavoritosStore } from '@/stores/favoritos'
 import { useUiStore } from '@/stores/ui'
 import { esClaveCarresol } from '@/utils/almacenamiento'
+
+// Los paneles se cargan solo al abrirlos: no pesan en el bundle inicial.
+const CartPanel = defineAsyncComponent(() => import('@/components/carrito/CartPanel.vue'))
+const FavoritesPanel = defineAsyncComponent(() => import('@/components/carrito/FavoritesPanel.vue'))
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -180,11 +182,13 @@ onUnmounted(() => {
   </button>
 
   <CartPanel
-    :abierto="carritoAbierto"
+    v-if="carritoAbierto"
+    :abierto="true"
     @cerrar="carritoAbierto = false"
   />
   <FavoritesPanel
-    :abierto="favoritosAbierto"
+    v-if="favoritosAbierto"
+    :abierto="true"
     @cerrar="favoritosAbierto = false"
   />
 </template>
