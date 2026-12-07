@@ -23,8 +23,8 @@
     th { background: var(--roto); }
     code, pre { font-family: Consolas, monospace; font-size: 8.6pt; }
     pre { background: #0d0d0d; color: #ece7dc; padding: 8pt; border-radius: 6pt; white-space: pre-wrap; }
-    figure { margin: 8pt 0 12pt; page-break-inside: avoid; }
-    figure img { width: 100%; border: 1px solid var(--gris); border-radius: 4pt; }
+    figure { margin: 8pt 0 12pt; page-break-inside: avoid; break-inside: avoid; }
+    figure img { width: 100%; border: 1px solid var(--gris); border-radius: 4pt; page-break-inside: avoid; break-inside: avoid; }
     figcaption { font-size: 8.5pt; color: #666; margin-top: 3pt; }
     .portada { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
     .portada .marca { font-family: 'Playfair Display', serif; color: var(--dorado); font-size: 30pt; font-weight: 700; }
@@ -58,8 +58,8 @@
   <h1>Reto de Desempeño Académico 3</h1>
   <p style="font-size:12pt; color:#444">Frontend moderno con Vue 3, seguridad OWASP, pruebas, optimización, logging y despliegue en la nube</p>
   <div class="datos">
-    <p><strong>Estudiante:</strong> [COMPLETAR: Apellido, Nombre]</p>
-    <p><strong>Paralelo:</strong> [COMPLETAR] · <strong>Docente:</strong> [COMPLETAR]</p>
+    <p><strong>Estudiantes:</strong> Juan Solórzano · Paola Sánchez</p>
+    <p><strong>Docente:</strong> Damian Nicolalde</p>
     <p><strong>Materia:</strong> Desarrollo de Plataformas · <strong>Fecha:</strong> Diciembre 2026</p>
   </div>
   <div class="enlaces">
@@ -197,7 +197,7 @@
   <div class="caja caja-exito">
     <strong>Cabeceras en producción (verificadas):</strong> CSP, <code>X-Content-Type-Options: nosniff</code>,
     <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>,
-    <code>Permissions-Policy</code> y caché de assets. Escaneo de secretos: 0 fugas en 227 archivos.
+    <code>Permissions-Policy</code> y caché de assets. Escaneo de secretos: 0 fugas en 281 archivos versionados y también dentro del ZIP de entrega.
   </div>
 </section>
 
@@ -285,10 +285,17 @@
     <tr><td>Base de datos</td><td>Supabase (PostgreSQL)</td><td>Panel privado del estudiante</td></tr>
   </table>
   <ul>
-    <li>Variables: <code>VITE_API_URL</code> en el build del frontend; las del backend en Render
-      (<code>CORS_ORIGIN</code> actualizado con el origen de Netlify). Los valores sensibles no se muestran.</li>
+    <li>Variables: <code>VITE_API_URL</code> se inyecta en el build del frontend (workflow de despliegue);
+      las del backend viven en Render (<code>CORS_ORIGIN</code> actualizado con el origen de Netlify).
+      Los valores sensibles no se muestran.</li>
+    <li>Despliegue continuo: <code>.github/workflows/deploy-frontend.yml</code> compila el frontend en
+      cada push a <code>main</code> y lo publica en Netlify con <code>netlify-cli</code>. El token de
+      Netlify está guardado como secreto del repositorio (<code>NETLIFY_AUTH_TOKEN</code>), nunca en el
+      código. Se eligió esta vía porque enlazar el repositorio desde Netlify exige autorizar su
+      aplicación en GitHub desde la interfaz.</li>
     <li>GitHub Pages retirado: <code>pages.yml</code> archivado en <code>docs/legacy/</code>.</li>
-    <li>CI en GitHub Actions: <code>ci.yml</code> ejecuta lint, pruebas y build del frontend y lint + pruebas del backend.</li>
+    <li>CI en GitHub Actions: <code>ci.yml</code> ejecuta lint, pruebas y build del frontend y lint + pruebas
+      del backend; <code>deploy-frontend.yml</code> publica en Netlify.</li>
     <li>Keepalive diario de API y frontend.</li>
   </ul>
   <h3>Pruebas en producción</h3>
@@ -340,25 +347,25 @@
 <!-- ============================ 8. REFLEXIÓN ============================ -->
 <section class="seccion">
   <h2>8. Reflexión final</h2>
-  <p>Pasar del frontend MVC nativo a Vue 3 fue lo más costoso. No era solo la sintaxis: era
+  <p>Pasar del frontend MVC nativo a Vue 3 fue lo más costoso. No era solo la sintaxis: había que
     pensar en componentes, estado compartido y dónde vive cada decisión. La separación
-    componentes → stores → servicios → Axios fue la que más me ayudó: cuando la respeté, los
-    errores eran fáciles de ubicar.</p>
+    componentes → stores → servicios → Axios fue la que más nos ayudó: cuando la respetamos,
+    los errores eran fáciles de ubicar.</p>
   <p>Vue protege por defecto (escapa interpolaciones, maneja listas con <code>:key</code>,
-    facilita formularios accesibles), pero aprendí que la seguridad no viene del framework:
+    facilita formularios accesibles), pero aprendimos que la seguridad no viene del framework:
     viene del servidor que autoriza, de validar otra vez, de CORS con lista blanca y de no
     confiar en el precio que manda el navegador.</p>
-  <p>Las pruebas me cambiaron la forma de trabajar: escribir la prueba que falla me hizo
+  <p>Las pruebas cambiaron nuestra forma de trabajar: escribir la prueba que falla nos hizo
     encontrar bugs reales (el modal que no atrapaba el foco al nacer abierto, el fallback de
     almacenamiento que leía del storage roto, imágenes 404 en rutas anidadas). Verlos fallar
     y después pasar es la mejor evidencia de que algo funciona.</p>
   <p>El despliegue también enseñó: Netlify + Render + Supabase, variables en su lugar y
-    orígenes autorizados explícitamente; el arranque en frío de Render mostró que la espera
-    también es parte de la experiencia de usuario.</p>
-  <p>Si pudiera hacerlo distinto: probaría antes el flujo completo en un navegador real,
-    documentaría cada decisión en el mismo commit y evitaría medir rendimiento en un equipo
-    tan lento. Pendientes: autoalojar fuentes (CLS), conectar Netlify al repositorio y ampliar
-    la cobertura de las vistas del admin.</p>
+    orígenes autorizados explícitamente. Automatizamos la publicación con GitHub Actions y el
+    arranque en frío de Render mostró que la espera también es parte de la experiencia de usuario.</p>
+  <p>Si pudiéramos hacerlo distinto: probaríamos antes el flujo completo en un navegador real,
+    documentaríamos cada decisión en el mismo commit y evitaríamos medir rendimiento en un
+    equipo tan lento. Pendientes: autoalojar fuentes (CLS), medir Lighthouse en la URL pública
+    con hardware normal y ampliar la cobertura de las vistas del admin.</p>
   <p class="chico">Texto completo con espacio para personalizar: <code>docs/REFLEXION_FINAL.md</code>.</p>
 </section>
 

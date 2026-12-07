@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const aqui = dirname(fileURLToPath(import.meta.url))
 const raiz = resolve(aqui, '..', '..')
 const html = resolve(raiz, 'docs', 'RDA3', 'fuente.html')
-const pdf = resolve(raiz, 'docs', 'RDA3', 'RDA3_Carresol_COMPLETAR.pdf')
+const pdf = resolve(raiz, 'docs', 'RDA3', 'RDA3_Carresol_Solorzano_Sanchez.pdf')
 const preview = resolve(raiz, 'docs', 'RDA3', 'preview.png')
 
 const navegador = await chromium.launch()
