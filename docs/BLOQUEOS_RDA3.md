@@ -7,8 +7,9 @@
 
 | # | Bloqueo | Impacto | Plan B aplicado | Qué debe hacer el estudiante |
 |---|---|---|---|---|
-| 1 | `git push` no autorizado en esta sesión | El trabajo no sube a GitHub | Todo queda commiteado en la rama local `rda3-vue` | Ejecutar `git push origin rda3-vue` cuando lo autorice |
-| 2 | Carpeta duplicada anidada `carresol-fullstack-main.1 - copia/` dentro del repo (copia completa con su propio `.git`, sin seguimiento) | Ninguno funcional; ocupa espacio y confunde búsquedas | Se ignora/no se toca: es trabajo potencial del estudiante | Revisarla y borrarla si es una copia accidental |
+| 1 | `git push` no autorizado en la sesión anterior | El trabajo no había subido a GitHub | Resuelto: `main` y `rda3-vue` están publicados (sin `--force`) | Nada |
+| 2 | Carpeta duplicada anidada `carresol-fullstack-main.1 - copia/` dentro del repo | Ninguno funcional; ocupaba espacio y confundía búsquedas | Ya no está en esta copia del repositorio | Revisarla si aparece en otra copia y borrarla si es accidental |
+| 3 | `VITE_API_URL` no está definida en el sitio de Netlify (solo en el workflow) | El requisito "variables definidas en el proveedor" queda a medias | No hay token de Netlify ni CLI autenticado en esta sesión; se documenta el paso manual | Netlify → Site configuration → Environment variables → `VITE_API_URL=https://carresol-api.onrender.com/api` |
 
 ## Notas
 

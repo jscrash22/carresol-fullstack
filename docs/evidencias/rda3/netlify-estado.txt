@@ -1,0 +1,15 @@
+# Estado del sitio Netlify (sin datos sensibles)
+
+- Fecha de la consulta: 2026-12-07 (hora local del equipo).
+- Sitio: https://carresol.netlify.app -> HTTP 200 verificado.
+- Último despliegue registrado (workflow `deploy-frontend.yml`):
+  - Run: 47892873537
+  - Conclusión: success (deploy en producción completado)
+  - Fecha: 2026-12-07T18:37:42Z
+  - Rama: main
+- Variables del sitio en Netlify: NO verificadas en esta sesión (no hay token
+  de Netlify ni CLI autenticado en el entorno). Solo se listan los NOMBRES
+  esperados, nunca valores:
+  - VITE_API_URL (valor público: https://carresol-api.onrender.com/api)
+- Paso manual pendiente: Netlify -> Site configuration -> Environment variables
+  -> definir VITE_API_URL. Ningún token se imprimió ni se guardó en este archivo.
