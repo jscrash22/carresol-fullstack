@@ -1,10 +1,13 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
+import CartPanel from '@/components/carrito/CartPanel.vue'
+import FavoritesPanel from '@/components/carrito/FavoritesPanel.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useCarritoStore } from '@/stores/carrito'
 import { useFavoritosStore } from '@/stores/favoritos'
 import { useUiStore } from '@/stores/ui'
+import { esClaveCarresol } from '@/utils/almacenamiento'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -13,7 +16,11 @@ const favoritos = useFavoritosStore()
 const ui = useUiStore()
 
 const menuAbierto = ref(false)
-const cerrarMenu = () => {
+const carritoAbierto = ref(false)
+const favoritosAbierto = ref(false)
+const cabecera = ref(null)
+
+function cerrarMenu() {
   menuAbierto.value = false
 }
 
@@ -26,6 +33,35 @@ function cerrarSesion() {
   cerrarMenu()
   router.push({ name: 'inicio' })
 }
+
+// Sincronización entre pestañas: el evento `storage` solo llega de OTROS tabs.
+function alCambiarAlmacenamiento(evento) {
+  if (!esClaveCarresol(evento.key)) return
+  const clave = evento.key.replace(/^carresol_/, '')
+  if (clave.startsWith('carrito')) {
+    carrito.inicializar()
+    ui.toast('Carrito actualizado desde otra pestaña.', 'info', 2500)
+  }
+  if (clave === 'favoritos') favoritos.recargarDesdeAlmacenamiento()
+}
+
+function alTeclear(evento) {
+  if (evento.key === 'Escape' && menuAbierto.value) cerrarMenu()
+}
+function alClicarFuera(evento) {
+  if (menuAbierto.value && cabecera.value && !cabecera.value.contains(evento.target)) cerrarMenu()
+}
+
+onMounted(() => {
+  window.addEventListener('storage', alCambiarAlmacenamiento)
+  document.addEventListener('keydown', alTeclear)
+  document.addEventListener('click', alClicarFuera)
+})
+onUnmounted(() => {
+  window.removeEventListener('storage', alCambiarAlmacenamiento)
+  document.removeEventListener('keydown', alTeclear)
+  document.removeEventListener('click', alClicarFuera)
+})
 </script>
 
 <template>
@@ -33,7 +69,10 @@ function cerrarSesion() {
     class="skip-link"
     href="#contenido"
   >Saltar al contenido principal</a>
-  <header class="header">
+  <header
+    ref="cabecera"
+    class="header"
+  >
     <div class="header__inner">
       <RouterLink
         class="logo"
@@ -73,14 +112,22 @@ function cerrarSesion() {
       </nav>
 
       <div class="contadores">
-        <span
+        <button
+          type="button"
           class="contador"
-          aria-label="Unidades en el carrito"
-        >🛒 {{ carrito.totalUnidades }}</span>
-        <span
+          aria-label="Abrir carrito de compras"
+          @click="carritoAbierto = true"
+        >
+          🛒 <span>{{ carrito.totalUnidades }}</span>
+        </button>
+        <button
+          type="button"
           class="contador"
-          aria-label="Favoritos"
-        >♥ {{ favoritos.total }}</span>
+          aria-label="Ver favoritos"
+          @click="favoritosAbierto = true"
+        >
+          ♥ <span>{{ favoritos.total }}</span>
+        </button>
         <span
           v-if="auth.estaAutenticado"
           class="saludo"
@@ -122,4 +169,22 @@ function cerrarSesion() {
       ningún producto. Evita ingresar datos personales sensibles reales.
     </p>
   </footer>
+
+  <button
+    type="button"
+    class="fab-carrito"
+    aria-label="Abrir carrito de compras"
+    @click="carritoAbierto = true"
+  >
+    🛒 <span>{{ carrito.totalUnidades }}</span>
+  </button>
+
+  <CartPanel
+    :abierto="carritoAbierto"
+    @cerrar="carritoAbierto = false"
+  />
+  <FavoritesPanel
+    :abierto="favoritosAbierto"
+    @cerrar="favoritosAbierto = false"
+  />
 </template>

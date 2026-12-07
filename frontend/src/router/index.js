@@ -27,15 +27,13 @@ const rutas = [
       {
         path: 'producto/:id',
         name: 'producto-detalle',
-        component: EnConstruccion,
-        props: { seccion: 'Detalle de producto' },
+        component: () => import('@/views/ProductoDetalleView.vue'),
         meta: { titulo: 'Producto' },
       },
       {
         path: 'contacto',
         name: 'contacto',
-        component: EnConstruccion,
-        props: { seccion: 'Contacto' },
+        component: () => import('@/views/ContactoView.vue'),
         meta: { titulo: 'Contacto' },
       },
       {
