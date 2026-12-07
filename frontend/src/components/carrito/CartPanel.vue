@@ -49,6 +49,11 @@ function vaciar() {
 }
 
 function finalizar() {
+  // Primero el carrito: sin productos no se va ni a login ni a checkout.
+  if (carrito.estaVacio) {
+    ui.toast('Tu carrito está vacío: agrega productos antes de finalizar la compra.', 'info')
+    return
+  }
   if (!auth.estaAutenticado) {
     // No se envía NADA al servidor: primero login y luego se vuelve al checkout.
     sesion.set(CLAVES.DESTINO_TRAS_LOGIN, '/checkout')
@@ -57,12 +62,15 @@ function finalizar() {
     router.push({ name: 'login', query: { redirect: '/checkout' } })
     return
   }
-  if (carrito.estaVacio) {
-    ui.toast('Tu carrito está vacío.', 'info')
-    return
-  }
   emit('cerrar')
   router.push({ name: 'checkout' })
+}
+
+// Ver el producto desde el carrito lleva a su detalle.
+function verProducto(item) {
+  if (!item.productoId) return
+  emit('cerrar')
+  router.push({ name: 'producto-detalle', params: { id: item.productoId } })
 }
 </script>
 
@@ -88,13 +96,28 @@ function finalizar() {
         :key="item.varianteId"
         class="item-carrito"
       >
-        <img
-          :src="resolverUrlImagen(item.imagen) || IMAGEN_FALLBACK"
-          :alt="item.alt || item.nombre"
-          loading="lazy"
+        <button
+          type="button"
+          class="item-carrito__imagen"
+          :aria-label="`Ver detalle de ${item.nombre}`"
+          @click="verProducto(item)"
         >
+          <img
+            :src="resolverUrlImagen(item.imagen) || IMAGEN_FALLBACK"
+            :alt="item.alt || item.nombre"
+            loading="lazy"
+          >
+        </button>
         <div class="info">
-          <strong>{{ item.nombre }}</strong>
+          <strong>
+            <button
+              type="button"
+              class="enlace-producto"
+              @click="verProducto(item)"
+            >
+              {{ item.nombre }}
+            </button>
+          </strong>
           <p class="item-detalle">
             {{ [item.material, item.medida].filter(Boolean).join(' · ') || item.sku || '' }}
           </p>

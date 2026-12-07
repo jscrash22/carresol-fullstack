@@ -804,6 +804,28 @@ body.modal-abierto {
   object-fit: cover;
   border-radius: var(--radio);
 }
+.item-carrito__imagen {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.enlace-producto {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.enlace-producto:hover,
+.item-carrito__imagen:hover {
+  color: var(--dorado-oscuro);
+}
 .item-carrito .info {
   flex: 1;
 }
