@@ -9,6 +9,12 @@ server/certs/
 .env.*.local
 render-variables-SECRETO.md
 
+# Documentos privados con credenciales / instrucciones del estudiante
+accesos.md
+ACCESOS.md
+instrucciones.md
+Nuevo documento de texto.txt
+
 # Base de datos local (Plan B SQLite)
 server/prisma/*.db
 server/prisma/*.db-journal
