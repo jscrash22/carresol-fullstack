@@ -63,15 +63,13 @@ const rutas = [
       {
         path: 'checkout',
         name: 'checkout',
-        component: EnConstruccion,
-        props: { seccion: 'Finalizar compra' },
+        component: () => import('@/views/CheckoutView.vue'),
         meta: { titulo: 'Finalizar compra', requiresAuth: true },
       },
       {
         path: 'cuenta',
         name: 'cuenta',
-        component: EnConstruccion,
-        props: { seccion: 'Mi cuenta' },
+        component: () => import('@/views/cuenta/CuentaView.vue'),
         meta: { titulo: 'Mi cuenta', requiresAuth: true },
       },
       {
