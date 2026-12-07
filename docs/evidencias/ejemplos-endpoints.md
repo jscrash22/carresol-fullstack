@@ -1042,3 +1042,23 @@ Content-Type: application/json
 }
 ```
 
+
+---
+
+## Logs del cliente (nuevo RDA3)
+
+```http
+POST /api/logs/cliente
+Content-Type: application/json
+
+{ "nivel": "error", "mensaje": "Fallo al cargar el catálogo", "origen": "http", "ruta": "/catalogo" }
+```
+
+```json
+{ "status": 204, "cuerpo": "(sin cuerpo)" }
+```
+
+Notas: público con rate limit (`RATE_LOGS_MAX`, 30 por 15 min), validación estricta
+(`nivel` error|warn, `mensaje` 1-500, `origen`/`ruta` = 200, `userAgent` = 300),
+saneado anti log-injection y sin datos personales ni tokens. Se escribe en los logs
+de Render junto al `X-Request-Id` de la petición.

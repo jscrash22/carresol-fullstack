@@ -82,14 +82,51 @@ valores por defecto de `instrucciones.md` §2 y se dejan anotados aquí:
   `X-Request-Id`, logging de errores con requestId y hardening mínimo.
 - El smoke test debe seguir en **81+ PASS**; no se usa `db:reset` sobre datos reales.
 
-## 4. Pruebas y calidad
+### 3.1 Cambios aplicados en la Fase 9 (todos aditivos y probados)
+
+| Cambio | Archivo | Por qué | Evidencia |
+|---|---|---|---|
+| `POST /api/logs/cliente` (público con rate limit) | `server/routes/logs.js`, `server/controllers/logsController.js` | El reto exige logging de errores del cliente; se escribe en los logs de Render sin tocar la BD | `seguridad.txt`, smoke 71-72 |
+| Validación estricta y saneado del log | `server/middleware/validators.js` | Evita log injection (`\r\n`), payloads enormes y datos innecesarios | `tests/` + smoke |
+| `X-Request-Id` por petición | `server/middleware/requestId.js`, `server/app.js` | Correlaciona el error del navegador con la línea exacta del servidor | smoke 73 |
+| Error handler con requestId, método, ruta y status | `server/middleware/errorHandler.js` | Diagnóstico real sin exponer detalles al cliente | `tests/errorHandler.spec.js` |
+| `Cache-Control: no-store` en respuestas autenticadas | `server/middleware/cacheControl.js` | Evita que un proxy/navegador cachee datos del usuario | `seguridad.txt` (12) |
+| Helmet explícito (sin CSP de API, CORP cross-origin, referrer, frame DENY) | `server/app.js` | La API solo devuelve JSON; el CSP de la app va en Netlify | `seguridad.txt` (11) |
+| CORS por defecto con `localhost:5173` (Vite) además de 5500 | `server/app.js` | El nuevo frontend corre en otro puerto; nunca se usa `*` | `seguridad.txt` (6-7) |
+| `RATE_LOGS_MAX` en `.env.example` | `server/.env.example` | Límite configurable del nuevo endpoint | repo |
+| `calcularTotales` extraído a utilidad pura | `server/utils/calcularTotales.js`, `server/models/pedidoModel.js` | Poder probar la regla de negocio sin BD; el cálculo es idéntico | `tests/calcularTotales.spec.js`, smoke 21c |
+| Smoke ampliado a 84 comprobaciones | `server/scripts/smoke-test.js` | 81 previas + logs válido/inválido + X-Request-Id | `fase9-smoke.txt` |
+
+> CORS del frontend desplegado: el origen real de Netlify se añade en Render
+> (`CORS_ORIGIN`) al desplegar; `server/.env.example` solo lleva ejemplos falsos.
+> `server/.env` NO se modifica.
+
+### 3.2 Scripts de pruebas
+
+- `npm test` (server) = smoke E2E (se conserva para no romper la documentación).
+- `npm run test:unit` = Vitest del backend (35 pruebas).
+- `npm run coverage:unit` = cobertura.
+- `npm run lint` = ESLint 9 flat config.
+
+## 4. Dependencias y `npm audit`
+
+- **Frontend**: 5 vulnerabilidades moderadas en dependencias de DESARROLLO
+  transitivas de `@vue/test-utils` (`glob`, `minimatch`, `editorconfig`). No viajan
+  al bundle de producción y el "fix" degradaría `@vue/test-utils` a una versión
+  incompatible: se acepta y se documenta. Evidencia: `npm-audit-frontend.txt`.
+- **Backend**: 4 vulnerabilidades altas en el CLI de Prisma (`@prisma/config` →
+  `deepmerge-ts`, `effect`), herramienta de migraciones/seed, no del runtime de la
+  API. El fix exige Prisma 7 (cambio mayor): se pospone y se documenta.
+  Evidencia: `npm-audit-backend.txt`.
+
+## 5. Pruebas y calidad
 
 1. Un test debe probar comportamiento real (entradas/salidas), no cobertura vacía.
 2. Meta: ≥ 40 pruebas frontend y ≥ 15 backend.
 3. ESLint debe quedar en **0 errores y 0 advertencias** o justificar excepciones.
 4. Toda evidencia se guarda en `docs/evidencias/rda3/` con la salida real.
 
-## 5. Git y proceso
+## 6. Git y proceso
 
 1. Rama de trabajo `rda3-vue`; tag `antes-rda3`; `main` intacta hasta el final.
 2. Commits en español, convencionales y pequeños: uno por unidad lógica.

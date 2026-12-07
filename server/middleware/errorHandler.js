@@ -55,15 +55,16 @@ function desdeInfraestructura(error) {
 
 // eslint-disable-next-line no-unused-vars
 export function errorHandler(error, req, res, next) {
+  const id = req.id ?? '-';
   let err = error instanceof ApiError ? error : (desdeInfraestructura(error) || desdePrisma(error));
 
   if (!err) {
     // Error no controlado: se registra solo el mensaje (nunca stacktrace ni
     // valores sensibles) y NUNCA se expone al cliente.
-    logger.error(`Error interno en ${req.method} ${req.originalUrl}: ${String(error?.message || 'desconocido').split('\n')[0]}`);
+    logger.error(`[${id}] Error interno en ${req.method} ${req.originalUrl}: ${String(error?.message || 'desconocido').split('\n')[0]}`);
     err = new ApiError(CODIGOS.INTERNO, 'Error interno del servidor. Intenta de nuevo más tarde.');
   } else {
-    logger.warn(`${req.method} ${req.originalUrl} → ${err.status} ${err.codigo}: ${err.message}`);
+    logger.warn(`[${id}] ${req.method} ${req.originalUrl} → ${err.status} ${err.codigo}: ${err.message}`);
   }
 
   const cuerpo = { ok: false, error: { codigo: err.codigo, mensaje: err.message } };

@@ -500,7 +500,6 @@ const ordenar = await peticion('PATCH', `/api/compras/${idCompra}/estado`, {
 });
 reportar('51. Compra borrador → ordenada', ordenar.status === 200 && ordenar.json?.data?.estado === 'ordenada');
 
-const stockAntesCompra = varianteDespues ? varianteDespues.stock - cantidad : null; // tras el pedido 21
 const stockRealAntes = (await peticion('GET', `/api/productos/${productoPedido.id}`))
   .json?.data?.variantes?.find((v) => v.id === variantePedido.id)?.stock;
 const recibir = await peticion('PATCH', `/api/compras/${idCompra}/estado`, {
@@ -669,6 +668,20 @@ const loginVieja = await peticion('POST', '/api/auth/login', {
 });
 reportar('70. La contraseña ANTERIOR ya no sirve → 401',
   loginVieja.status === 401 && loginVieja.json?.error?.codigo === 'NO_AUTORIZADO');
+
+// ---------- Logs del cliente (aditivo RDA3) ----------
+const logValido = await peticion('POST', '/api/logs/cliente', {
+  cuerpo: { nivel: 'error', mensaje: 'Error de prueba del smoke test', origen: 'smoke', ruta: '/prueba' },
+});
+reportar('71. POST /api/logs/cliente válido → 204', logValido.status === 204);
+
+const logInvalido = await peticion('POST', '/api/logs/cliente', { cuerpo: { nivel: 'info', mensaje: '' } });
+reportar('72. POST /api/logs/cliente inválido → 422',
+  logInvalido.status === 422 && logInvalido.json?.error?.codigo === 'VALIDACION');
+
+const conRequestId = await fetch(BASE + '/api/health', { headers: { 'X-Request-Id': 'smoke-123' } });
+reportar('73. X-Request-Id se devuelve en la respuesta',
+  conRequestId.headers.get('x-request-id') === 'smoke-123');
 
 // ---------- Resultado final ----------
 imprimir('');

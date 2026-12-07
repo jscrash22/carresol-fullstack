@@ -416,3 +416,29 @@ export const validarAuditoriaQuery = validar([
   query('page').optional({ values: 'falsy' }).isInt({ min: 1, max: 1000 }).withMessage('page debe ser entero ≥ 1.'),
   query('limit').optional({ values: 'falsy' }).isInt({ min: 1, max: 200 }).withMessage('limit debe ser entero 1-200.'),
 ]);
+
+// ---------- Logs del cliente (público con rate limit) ----------
+// Saneamiento defensivo: quita saltos de línea (evita inyección de líneas en el
+// log) y caracteres de control; el cliente ya redacta tokens y contraseñas.
+const limpiarLog = (valor) => String(valor ?? '')
+  .replace(/[\r\n\t]+/g, ' ')
+  // eslint-disable-next-line no-control-regex -- se eliminan caracteres de control a propósito
+  .replace(/[\u0000-\u001f\u007f]/g, '')
+  .trim();
+
+export const validarLogCliente = validar([
+  body('nivel').isIn(['error', 'warn']).withMessage('nivel debe ser error o warn.'),
+  body('mensaje')
+    .isString().withMessage('mensaje es obligatorio.')
+    .customSanitizer(limpiarLog)
+    .isLength({ min: 1, max: 500 }).withMessage('mensaje admite de 1 a 500 caracteres.'),
+  body('origen').optional({ values: 'falsy' }).isString()
+    .customSanitizer(limpiarLog)
+    .isLength({ max: 200 }).withMessage('origen admite 200 caracteres.'),
+  body('ruta').optional({ values: 'falsy' }).isString()
+    .customSanitizer(limpiarLog)
+    .isLength({ max: 200 }).withMessage('ruta admite 200 caracteres.'),
+  body('userAgent').optional({ values: 'falsy' }).isString()
+    .customSanitizer(limpiarLog)
+    .isLength({ max: 300 }).withMessage('userAgent admite 300 caracteres.'),
+]);
