@@ -39,29 +39,25 @@ const rutas = [
       {
         path: 'login',
         name: 'login',
-        component: EnConstruccion,
-        props: { seccion: 'Iniciar sesión' },
+        component: () => import('@/views/auth/LoginView.vue'),
         meta: { titulo: 'Iniciar sesión', guestOnly: true },
       },
       {
         path: 'registro',
         name: 'registro',
-        component: EnConstruccion,
-        props: { seccion: 'Crear cuenta' },
+        component: () => import('@/views/auth/RegistroView.vue'),
         meta: { titulo: 'Crear cuenta', guestOnly: true },
       },
       {
         path: 'recuperar',
         name: 'recuperar',
-        component: EnConstruccion,
-        props: { seccion: 'Recuperar contraseña' },
+        component: () => import('@/views/auth/RecuperarView.vue'),
         meta: { titulo: 'Recuperar contraseña', guestOnly: true },
       },
       {
         path: 'restablecer',
         name: 'restablecer',
-        component: EnConstruccion,
-        props: { seccion: 'Restablecer contraseña' },
+        component: () => import('@/views/auth/RestablecerView.vue'),
         meta: { titulo: 'Restablecer contraseña', guestOnly: true },
       },
       {
