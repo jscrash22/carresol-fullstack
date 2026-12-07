@@ -186,6 +186,36 @@ h4 {
 .nav a.router-link-active {
   color: var(--dorado-claro);
 }
+.contadores {
+  display: flex;
+  gap: 1rem;
+  font-weight: 600;
+  color: var(--blanco);
+  align-items: center;
+}
+.contador {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: var(--blanco);
+  padding: 0.25rem;
+  text-decoration: none;
+}
+.contador:hover {
+  color: var(--dorado-claro);
+}
+.saludo {
+  color: var(--dorado-claro);
+}
+.btn-hamburguesa {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--blanco);
+}
 
 /* ---------- Hero ---------- */
 .hero {
@@ -405,6 +435,21 @@ h4 {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
+  .btn-hamburguesa {
+    display: block;
+  }
+  .nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: var(--negro-2);
+    border-top: 1px solid var(--dorado-oscuro);
+    padding: 1rem 0;
+    margin-left: 0;
+  }
+  .nav.abierto {
+    display: flex;
+  }
   .hero {
     padding: 4rem 1rem;
   }

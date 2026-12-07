@@ -1,12 +1,15 @@
 <script setup>
 // Vista de inicio: hero con la imagen de fondo y llamada a la acción.
+// La imagen vive en public/, así que se resuelve con BASE_URL en tiempo de ejecución
+// (evita que Vite la intente empaquetar como módulo).
+const heroUrl = `${import.meta.env.BASE_URL}assets/img/fondo/hero.jpg`
 </script>
 
 <template>
   <section class="hero">
     <img
       class="hero__imagen"
-      src="/assets/img/fondo/hero.jpg"
+      :src="heroUrl"
       alt=""
       aria-hidden="true"
       width="1600"
