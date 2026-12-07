@@ -41,4 +41,19 @@ export default [
       'no-console': 'off',
     },
   },
+  {
+    // Scripts de tooling (p. ej. render-pdf.mjs): corren en Node, y el callback
+    // de page.evaluate se ejecuta en el navegador (usa `document`).
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        document: 'readonly',
+        window: 'readonly',
+      },
+    },
+    rules: {
+      'no-console': 'off',
+    },
+  },
 ]
