@@ -1,0 +1,21 @@
+// Claves canónicas de almacenamiento: así no se repiten cadenas por el código.
+export const CLAVES = Object.freeze({
+  TOKEN: 'token',
+  USUARIO: 'usuario',
+  CARRITO: 'carrito',
+  CARRITO_VERSION: 'carrito_v',
+  CARRITO_DUENO: 'carrito_dueno',
+  CARRITO_FECHA: 'carrito_fecha',
+  FAVORITOS: 'favoritos',
+  FAVORITOS_DUENO: 'favoritos_dueno',
+  FILTRO_CATALOGO: 'filtro_catalogo',
+  PAGINA_CATALOGO: 'pagina_catalogo',
+  DESTINO_TRAS_LOGIN: 'destino_tras_login',
+  PESTANA_ADMIN: 'pestana_admin',
+  PASO_CHECKOUT: 'paso_checkout',
+  BORRADOR_CHECKOUT: 'borrador_checkout',
+  BORRADOR_CONTACTO: 'borrador_contacto',
+  BORRADOR_LOGIN: 'borrador_login',
+  AVISO_GLOBAL: 'aviso_global',
+  CATALOGO_CACHE: 'catalogo_cache',
+})
