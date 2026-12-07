@@ -19,6 +19,9 @@ Nuevo documento de texto.txt
 server/prisma/*.db
 server/prisma/*.db-journal
 
+# Scaffolding temporal del esquema aislado de pruebas (RDA3)
+server/prisma/_rda3test_init.sql
+
 # Respaldos de BD (datos reales: jamás versionar ni incluir en el zip)
 server/backups/
 
