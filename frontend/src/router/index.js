@@ -4,9 +4,6 @@ import { useUiStore } from '@/stores/ui'
 import MainLayout from '@/layouts/MainLayout.vue'
 
 // Mapa de rutas del RDA 3. Las vistas se cargan de forma perezosa (code splitting).
-// Las que aún no se migraron apuntan a EnConstruccionView y se sustituyen fase a fase.
-const EnConstruccion = () => import('@/views/EnConstruccionView.vue')
-
 const rutas = [
   {
     path: '/',
@@ -81,78 +78,67 @@ const rutas = [
           {
             path: 'resumen',
             name: 'admin-resumen',
-            component: EnConstruccion,
-            props: { seccion: 'Resumen del negocio' },
+            component: () => import('@/views/admin/AdminResumenView.vue'),
             meta: { titulo: 'Administración · Resumen', roles: ['admin'] },
           },
           {
             path: 'productos',
             name: 'admin-productos',
-            component: EnConstruccion,
-            props: { seccion: 'Productos' },
+            component: () => import('@/views/admin/AdminProductosView.vue'),
             meta: { titulo: 'Administración · Productos', roles: ['admin'] },
           },
           {
             path: 'catalogo',
             name: 'admin-catalogo',
-            component: EnConstruccion,
-            props: { seccion: 'Categorías y materiales' },
+            component: () => import('@/views/admin/AdminCatalogoView.vue'),
             meta: { titulo: 'Administración · Catálogo', roles: ['admin'] },
           },
           {
             path: 'pedidos',
             name: 'admin-pedidos',
-            component: EnConstruccion,
-            props: { seccion: 'Pedidos' },
+            component: () => import('@/views/admin/AdminPedidosView.vue'),
             meta: { titulo: 'Administración · Pedidos', roles: ['admin'] },
           },
           {
             path: 'usuarios',
             name: 'admin-usuarios',
-            component: EnConstruccion,
-            props: { seccion: 'Usuarios' },
+            component: () => import('@/views/admin/AdminUsuariosView.vue'),
             meta: { titulo: 'Administración · Usuarios', roles: ['admin'] },
           },
           {
             path: 'proveedores',
             name: 'admin-proveedores',
-            component: EnConstruccion,
-            props: { seccion: 'Proveedores' },
+            component: () => import('@/views/admin/AdminProveedoresView.vue'),
             meta: { titulo: 'Administración · Proveedores', roles: ['admin'] },
           },
           {
             path: 'compras',
             name: 'admin-compras',
-            component: EnConstruccion,
-            props: { seccion: 'Compras' },
+            component: () => import('@/views/admin/AdminComprasView.vue'),
             meta: { titulo: 'Administración · Compras', roles: ['admin'] },
           },
           {
             path: 'inventario',
             name: 'admin-inventario',
-            component: EnConstruccion,
-            props: { seccion: 'Inventario' },
+            component: () => import('@/views/admin/AdminInventarioView.vue'),
             meta: { titulo: 'Administración · Inventario', roles: ['admin'] },
           },
           {
             path: 'mensajes',
             name: 'admin-mensajes',
-            component: EnConstruccion,
-            props: { seccion: 'Mensajes de contacto' },
+            component: () => import('@/views/admin/AdminMensajesView.vue'),
             meta: { titulo: 'Administración · Mensajes', roles: ['admin'] },
           },
           {
             path: 'parametros',
             name: 'admin-parametros',
-            component: EnConstruccion,
-            props: { seccion: 'Parámetros del sistema' },
+            component: () => import('@/views/admin/AdminParametrosView.vue'),
             meta: { titulo: 'Administración · Parámetros', roles: ['admin'] },
           },
           {
             path: 'auditoria',
             name: 'admin-auditoria',
-            component: EnConstruccion,
-            props: { seccion: 'Auditoría' },
+            component: () => import('@/views/admin/AdminAuditoriaView.vue'),
             meta: { titulo: 'Administración · Auditoría', roles: ['admin'] },
           },
           { path: ':pathMatch(.*)*', redirect: { name: 'admin-resumen' } },

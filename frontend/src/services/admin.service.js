@@ -18,6 +18,18 @@ export function listarPedidos(estado) {
   return api.get('/admin/pedidos', { params: estado && estado !== 'todos' ? { estado } : {} })
 }
 
+export function cambiarEstadoPedido(id, estado, comentario) {
+  return api.patch(`/pedidos/${id}/estado`, { estado, comentario })
+}
+
+export function confirmarPagoPedido(id) {
+  return api.patch(`/pedidos/${id}/pago`, {})
+}
+
+export function registrarEnvio(id, datos) {
+  return api.patch(`/pedidos/${id}/envio`, datos)
+}
+
 // ---------- Productos ----------
 export function listarProductos() {
   // El backend solo honra ?inactivos=true para administradores.
