@@ -14,6 +14,7 @@
 | Antes · escritorio | **100** | 100 | 96 | 100 |
 | Después · móvil | **51** | 100 | **100** | **100** |
 | Después · escritorio | **49** | 100 | **100** | 92 → 100* |
+| Producción (Netlify) · móvil | **55** | 100 | 100 | 100 |
 
 Métricas móviles:
 
@@ -28,6 +29,12 @@ Métricas móviles:
 \* El SEO de escritorio se midió antes de añadir `public/robots.txt`; tras el
 arreglo, la corrida móvil ya da SEO 100. El resto de cifras de escritorio son de
 la build anterior a los últimos ajustes.
+
+Producción (`https://carresol.netlify.app`, Lighthouse 13.7.0, Chrome headless,
+2026-12-07, `lighthouse-produccion.report.json`): FCP 2,1 s · LCP 2,5 s ·
+**TBT 11.390 ms** · CLS 0,001 · Speed Index 15,1 s. El TBT sigue siendo anómalo en
+esta máquina virtual; las cifras no se ajustaron y deben repetirse en un Chrome
+normal.
 
 ## 2. Análisis honesto: por qué el rendimiento no llega a 85 en este equipo
 
@@ -64,6 +71,7 @@ la build anterior a los últimos ajustes.
 
 ## 4. Pendiente
 
-- Medir Lighthouse sobre la URL pública de Netlify (tras el despliegue), donde
-  la CPU no está limitada como en esta máquina.
+- Repetir Lighthouse sobre la URL pública en un Chrome normal: la medición de
+  producción ya se hizo (fila "Producción (Netlify)"), pero el TBT de esta
+  máquina virtual sigue siendo anómalo.
 - Evaluar `font-display: optional` o autoalojar fuentes para eliminar el CLS.
