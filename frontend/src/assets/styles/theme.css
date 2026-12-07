@@ -172,18 +172,20 @@ h4 {
 .logo:hover {
   color: var(--blanco);
 }
-.nav {
+/* Clase propia (no `.nav`): Bootstrap define `.nav { display:flex }` y, como su
+   CSS se carga después del tema en el build, anulaba el cierre del menú móvil. */
+.nav-principal {
   display: flex;
   gap: 1rem;
   margin-left: auto;
 }
-.nav a {
+.nav-principal a {
   text-decoration: none;
   color: var(--blanco);
   transition: var(--transicion);
 }
-.nav a:hover,
-.nav a.router-link-active {
+.nav-principal a:hover,
+.nav-principal a.router-link-active {
   color: var(--dorado-claro);
 }
 .contadores {
@@ -434,22 +436,39 @@ h4 {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 768px) {
+/* En móvil/tablet el menú ☰ debe poder abrirse y cerrarse: se despliega en
+   horizontal solo desde lg (≥ 992 px), igual que Bootstrap. */
+@media (max-width: 991px) {
   .btn-hamburguesa {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
-  .nav {
+  .nav-principal {
     display: none;
     flex-direction: column;
     width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--negro-2);
     border-top: 1px solid var(--dorado-oscuro);
-    padding: 1rem 0;
+    padding: 0.5rem 0;
     margin-left: 0;
   }
-  .nav.abierto {
+  .nav-principal.abierto {
     display: flex;
   }
+  .nav-principal a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 1rem;
+  }
+}
+@media (max-width: 768px) {
   .hero {
     padding: 4rem 1rem;
   }

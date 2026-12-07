@@ -95,7 +95,7 @@ onUnmounted(() => {
 
       <nav
         id="menu-principal"
-        class="nav"
+        class="nav-principal"
         :class="{ abierto: menuAbierto }"
         aria-label="Navegación principal"
         @click="cerrarMenu"
