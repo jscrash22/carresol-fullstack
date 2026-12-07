@@ -19,11 +19,18 @@ watch(
 )
 
 const miniaturas = computed(() =>
-  (props.producto.imagenes ?? []).filter((i) => i.url && i.url !== principal.value),
+  (props.producto.imagenes ?? []).filter(
+    (i) =>
+      i.url &&
+      !i.esPrincipal &&
+      // Se resuelve igual que la principal: si no, la misma foto se repite como miniatura.
+      resolverUrlImagen(i.url) !== principal.value,
+  ),
 )
 
 function usar(foto) {
-  actual.value = { url: foto.url, alt: foto.altText || foto.alt || props.producto.nombre }
+  // Se resuelve igual que en la miniatura: la URL relativa se rompería en rutas anidadas.
+  actual.value = { url: resolverUrlImagen(foto.url), alt: foto.altText || foto.alt || props.producto.nombre }
 }
 
 function alErrorImagen(evento) {
