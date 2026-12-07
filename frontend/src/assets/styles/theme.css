@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Tema Carresol sobre Bootstrap 5
+   Paleta blanco/dorado, tipografías Playfair Display (títulos) + Poppins (texto).
+   Se sobreescriben variables de Bootstrap para que los componentes nativos
+   (botones, formularios, badges) hereden la identidad de la marca.
+   ========================================================================== */
+:root {
+  --dorado: #b8860b;
+  --dorado-claro: #d4af37;
+  --dorado-oscuro: #8b6508;
+  --negro: #1a1a1a;
+  --negro-2: #0d0d0d;
+  --blanco: #ffffff;
+  --blanco-roto: #fdfaf5;
+  --gris-borde: #e0d6c2;
+  --radio: 12px;
+  --sombra: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --transicion: 0.25s ease;
+  --rojo: #b00020;
+  --verde: #1e7e34;
+
+  /* Bootstrap */
+  --bs-primary: #8b6508;
+  --bs-primary-rgb: 139, 101, 8;
+  --bs-body-font-family: 'Poppins', system-ui, sans-serif;
+  --bs-body-color: #1a1a1a;
+  --bs-body-bg: #ffffff;
+  --bs-border-color: #e0d6c2;
+  --bs-link-color: #8b6508;
+  --bs-link-hover-color: #6b4d06;
+  --bs-border-radius: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: var(--blanco);
+  color: var(--negro);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--negro-2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--dorado);
+  color: var(--blanco);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------- Botones de marca (conviven con .btn de Bootstrap) ---------- */
+.btn-dorado,
+.btn.btn-dorado {
+  background: var(--dorado-oscuro);
+  border: 1px solid var(--dorado-oscuro);
+  color: var(--blanco);
+  border-radius: var(--radio);
+  padding: 0.6rem 1.4rem;
+  font-weight: 500;
+  transition: var(--transicion);
+}
+.btn-dorado:hover,
+.btn.btn-dorado:hover {
+  background: #6b4d06;
+  border-color: #6b4d06;
+  color: var(--blanco);
+}
+.btn-rojo,
+.btn.btn-rojo {
+  background: var(--rojo);
+  border: 1px solid var(--rojo);
+  color: var(--blanco);
+  border-radius: var(--radio);
+  padding: 0.6rem 1.4rem;
+  transition: var(--transicion);
+}
+.btn-rojo:hover,
+.btn.btn-rojo:hover {
+  background: #7f001a;
+  border-color: #7f001a;
+  color: var(--blanco);
+}
+.btn-mini,
+.btn.btn-mini {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--dorado-claro);
+  background: var(--blanco);
+  color: var(--dorado-oscuro);
+  transition: var(--transicion);
+}
+.btn-mini:hover,
+.btn.btn-mini:hover {
+  background: var(--blanco-roto);
+  border-color: var(--dorado);
+  color: var(--dorado-oscuro);
+}
+.btn-mini.btn-rojo,
+.btn.btn-mini.btn-rojo {
+  border-color: var(--rojo);
+  color: var(--rojo);
+  background: var(--blanco);
+}
+.btn-mini.btn-rojo:hover,
+.btn.btn-mini.btn-rojo:hover {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Header / navegación ---------- */
+.header {
+  background: var(--negro-2);
+  border-bottom: 1px solid var(--dorado-oscuro);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--dorado-claro);
+  text-decoration: none;
+  font-weight: 700;
+}
+.logo:hover {
+  color: var(--blanco);
+}
+.nav {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--blanco);
+  transition: var(--transicion);
+}
+.nav a:hover,
+.nav a.router-link-active {
+  color: var(--dorado-claro);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 6rem 1rem;
+  color: var(--blanco);
+  background: var(--negro-2);
+}
+.hero__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.hero__contenido {
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  color: var(--blanco);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+.hero p {
+  margin: 1rem 0 2rem;
+  color: var(--dorado-claro);
+}
+
+/* ---------- Secciones y layout ---------- */
+.seccion {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  scroll-margin-top: 70px;
+}
+.seccion h1,
+.seccion h2 {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Formularios ---------- */
+.campo {
+  margin-bottom: 1.25rem;
+}
+.campo label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radio);
+  font-family: inherit;
+  background: var(--blanco);
+}
+.campo input[aria-invalid='true'],
+.campo textarea[aria-invalid='true'],
+.campo select[aria-invalid='true'] {
+  border-color: var(--rojo);
+}
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.campo-check input {
+  width: auto;
+}
+.campo-check label {
+  margin-bottom: 0;
+}
+.ayuda-password {
+  font-size: 0.85rem;
+  color: #555;
+}
+.error {
+  color: var(--rojo);
+  font-size: 0.85rem;
+  display: block;
+  min-height: 1.2em;
+}
+.exito {
+  color: var(--verde);
+  font-weight: 600;
+}
+.alerta {
+  color: var(--rojo);
+  font-weight: 600;
+}
+
+/* ---------- Avisos, toasts y estados ---------- */
+.avisos-globales {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--dorado);
+  background: #fbf6ea;
+  color: var(--negro-2);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.aviso--exito {
+  border-left-color: var(--verde);
+  background: #eef8f0;
+  color: #145a26;
+}
+.aviso--error {
+  border-left-color: var(--rojo);
+  background: #fdeef0;
+  color: #8a0018;
+}
+.aviso__icono {
+  flex: none;
+}
+.aviso__texto {
+  flex: 1;
+}
+
+.toasts {
+  position: fixed;
+  top: 4.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: grid;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: min(420px, 92vw);
+  pointer-events: none;
+}
+.toast-carresol {
+  background: var(--negro-2);
+  color: var(--blanco);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  font-size: 0.9rem;
+  border-left: 4px solid var(--dorado);
+}
+.toast-carresol--error {
+  border-left-color: var(--rojo);
+}
+.toast-carresol--ok {
+  border-left-color: var(--verde);
+}
+
+.cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: var(--dorado-oscuro);
+}
+.spinner-carresol {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--gris-borde);
+  border-top-color: var(--dorado);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.estado-error {
+  text-align: center;
+  padding: 2rem;
+  color: var(--rojo);
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+.mensaje-vacio {
+  color: #777;
+  font-style: italic;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--gris-borde);
+  color: var(--dorado-oscuro);
+  background: var(--blanco-roto);
+}
+.aviso-demo {
+  margin: 0.75rem auto 0;
+  max-width: 60rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 4px solid var(--dorado);
+  border-radius: 8px;
+  background: #fbf6ea;
+  color: #5c4a20;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .hero {
+    padding: 4rem 1rem;
+  }
+  .toasts {
+    top: 4.4rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+}
