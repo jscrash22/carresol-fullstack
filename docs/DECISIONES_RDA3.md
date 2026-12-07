@@ -14,11 +14,11 @@ valores por defecto de `instrucciones.md` §2 y se dejan anotados aquí:
 | Despliegue del frontend | **Netlify** (default) con `netlify.toml` listo |
 | Token de despliegue | Hay token de Netlify en el documento privado del estudiante; se usará si el despliegue es posible, sin imprimirlo ni escribirlo en el repo |
 | Nombre del sitio | `carresol` (si está ocupado, el que asigne Netlify) |
-| `git push` | **No** autorizado: todo queda commiteado en `rda3-vue` |
+| `git push` | Autorizado y realizado: `main` y `rda3-vue` publicados (sin `--force`) |
 | API real | Uso de solo lectura permitido; escrituras en backend local / esquema aislado |
 | PostgreSQL | Se detecta el entorno local; si no hay, se usa el esquema aislado existente |
 | Presentación | Guion de 10 min |
-| Datos personales para portada | Placeholders `[COMPLETAR]` |
+| Datos personales para portada | Juan Solórzano · Paola Sánchez · Docente: Damian Nicolalde |
 
 > Regla aplicada: §0.1 de `instrucciones.md` — preguntar solo si falta un dato
 > imprescindible; en caso contrario decidir con criterio y documentarlo.
@@ -132,3 +132,15 @@ valores por defecto de `instrucciones.md` §2 y se dejan anotados aquí:
 2. Commits en español, convencionales y pequeños: uno por unidad lógica.
 3. Sin `push` ni `push --force` sin autorización del estudiante.
 4. No se commitean `server/.env`, `accesos.md`, `instrucciones.md` ni artefactos.
+
+## 7. Despliegue del frontend
+
+1. **Despliegue con GitHub Actions + `netlify-cli`**
+   (`.github/workflows/deploy-frontend.yml`).
+   - *Por qué*: enlazar el repositorio desde Netlify exige autorizar su aplicación
+     en GitHub desde la interfaz (un clic manual que no se puede automatizar); con
+     el workflow cada push a `main` compila y publica el frontend usando el secreto
+     `NETLIFY_AUTH_TOKEN`.
+   - *Alternativa descartada*: enlace nativo del repositorio en Netlify (Link
+     repository), que además despliega cualquier push sin depender del token.
+   - *Consecuencia*: si se enlaza el repositorio en Netlify, el workflow se borra.

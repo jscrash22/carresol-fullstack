@@ -4,18 +4,23 @@
 > alta ni se muestran en pantalla.** Antes de empezar: abrir
 > https://carresol-api.onrender.com/api/health (despierta Render) y
 > https://carresol.netlify.app.
+>
+> **Propuesta de reparto (editable):** Juan: problema, arquitectura, backend y
+> seguridad; Paola: demo del CRUD, pruebas, despliegue y lecciones; ambos: preguntas.
+> Ajusten nombres y tiempos según su ensayo.
 
 ## Estructura (10 min)
 
-| Tiempo | Tema | Qué decir |
-|---|---|---|
-| 0:00-1:00 | Problema y contexto | Tienda de joyería full stack. El RDA 3 pidió conservar el backend y **reconstruir el frontend con Vue 3**, sumando seguridad OWASP, pruebas, análisis estático, optimización, logging, documentación y despliegue. |
-| 1:00-3:00 | Arquitectura | Vue 3 + Vite + Router + Pinia + Axios + Bootstrap con tema propio. Capas: componentes → stores → servicios → Axios → API Express → Prisma → PostgreSQL. El backend no se rompió: contrato solo ampliado y smoke 84 PASS. |
-| 3:00-5:30 | Demo en vivo | CRUD de producto con admin (ver abajo), rol y ruta protegida. |
-| 5:30-7:00 | Seguridad | JWT + roles, CORS whitelist, anti-IDOR, validación doble, XSS (sin `v-html`, CSP), rate limit, errores sin stacktrace, token en sessionStorage. Mostrar `docs/SEGURIDAD_RDA3.md`. |
-| 7:00-8:30 | Pruebas y calidad | 142 Vitest front + 35 back, E2E Playwright 6/6, ESLint 0/0, cobertura, `npm audit`, depuración documentada. |
-| 8:30-9:30 | Despliegue | Netlify (front) + Render (API) + Supabase. Variables de entorno. CI en GitHub Actions. Pruebas en producción (CORS, ruta profunda, cabeceras). |
-| 9:30-10:00 | Lecciones | Qué costó, qué aprendí, qué haría distinto (`docs/REFLEXION_FINAL.md`). |
+| Tiempo | Tema | Quién | Qué decir |
+|---|---|---|---|
+| 0:00-1:00 | Problema y contexto | Juan | Tienda de joyería full stack. El RDA 3 pidió conservar el backend y **reconstruir el frontend con Vue 3**, sumando seguridad OWASP, pruebas, análisis estático, optimización, logging, documentación y despliegue. |
+| 1:00-3:00 | Arquitectura | Juan | Vue 3 + Vite + Router + Pinia + Axios + Bootstrap con tema propio. Capas: componentes → stores → servicios → Axios → API Express → Prisma → PostgreSQL. El backend no se rompió: contrato solo ampliado y smoke 84 PASS. |
+| 3:00-5:30 | Demo en vivo | Paola | CRUD de producto con admin (ver abajo), rol y ruta protegida. |
+| 5:30-7:00 | Seguridad | Juan | JWT + roles, CORS whitelist, anti-IDOR, validación doble, XSS (sin `v-html`, CSP), rate limit, errores sin stacktrace, token en sessionStorage. Mostrar `docs/SEGURIDAD_RDA3.md`. |
+| 7:00-8:30 | Pruebas y calidad | Paola | 142 Vitest front + 35 back, E2E Playwright 6/6, ESLint 0/0, cobertura, `npm audit`, depuración documentada. |
+| 8:30-9:30 | Despliegue | Paola | Netlify (front) + Render (API) + Supabase. Variables de entorno. CI y despliegue en GitHub Actions. Pruebas en producción (CORS, ruta profunda, cabeceras). |
+| 9:30-10:00 | Lecciones | Juan y Paola | Qué costó, qué aprendimos, qué haríamos distinto (`docs/REFLEXION_FINAL.md`). |
+| 10:00+ | Preguntas | Ambos | Responder con la evidencia del repositorio a mano. |
 
 ## Demo paso a paso
 
@@ -40,7 +45,7 @@
 - Si no despierta: usar capturas de `docs/evidencias/rda3/capturas/` y el PDF; mostrar
   los tests en local (`npm test`, `npx playwright test`) como respaldo.
 
-## Banco de 25 preguntas probables
+## Banco de 27 preguntas probables
 
 1. **¿Qué es JWT?** Un estándar de token firmado (header.payload.firma) que el servidor
    emite al iniciar sesión; el cliente lo envía como `Bearer` y el servidor verifica
@@ -94,3 +99,11 @@
     archivado en `docs/legacy/frontend-reto2/` porque el RDA 3 no acepta otro framework.
 25. **¿Qué evidencia sustenta cada requisito?** La matriz del `README.md` y
     `docs/evidencias/rda3/` (cada afirmación del PDF tiene una salida real).
+26. **¿Por qué despliegan con GitHub Actions y no con el enlace directo de Netlify?**
+    Porque enlazar el repositorio desde Netlify exige autorizar su aplicación en GitHub
+    desde la interfaz (un clic manual que no se puede automatizar); el workflow
+    `.github/workflows/deploy-frontend.yml` publica en cada push a `main` con
+    `netlify-cli`. Si se enlaza el repo, el workflow se borra.
+27. **¿Dónde está guardado el token de Netlify?** Como secreto del repositorio
+    (`NETLIFY_AUTH_TOKEN`) en GitHub Actions; nunca está en el código ni en el ZIP. Si se
+    filtró, se rota y se actualiza el secreto.

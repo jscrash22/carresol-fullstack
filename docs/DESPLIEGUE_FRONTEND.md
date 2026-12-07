@@ -4,7 +4,7 @@
 
 | Pieza | URL | Cómo |
 |---|---|---|
-| Frontend Vue | **https://carresol.netlify.app** | Netlify (sitio `carresol`, deploy manual del `dist`) |
+| Frontend Vue | **https://carresol.netlify.app** | Netlify (sitio `carresol`) con despliegue continuo por GitHub Actions |
 | Backend API | https://carresol-api.onrender.com | Render (`carresol-api`, ya existente) |
 | Base de datos | Supabase | Ya existente |
 
@@ -50,6 +50,11 @@ Las existentes (`DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`, `RATE_*`…).
    /*  /index.html  200
    ```
 
+   > `frontend/public/_headers`, `frontend/public/_redirects` y
+   > `frontend/netlify.toml` están idénticos entre sí (una sola política CSP):
+   > los archivos de `public/` son los que viajan en el `dist` y `netlify.toml`
+   > la documenta para el despliegue desde el repositorio.
+
 3. Subir el `dist` al sitio de Netlify. Con token (nunca se imprime):
 
    ```powershell
@@ -65,6 +70,23 @@ Las existentes (`DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`, `RATE_*`…).
 
 4. Actualizar `CORS_ORIGIN` en Render con el dominio real y redesplegar
    (ya hecho con `https://carresol.netlify.app`).
+
+## Despliegue continuo con GitHub Actions
+
+El despliegue de producción ya no es manual: `.github/workflows/deploy-frontend.yml`
+se ejecuta en cada push a `main` (y **solo** a `main`), compila el frontend con
+`VITE_API_URL=https://carresol-api.onrender.com/api` y publica `dist` en el sitio
+`carresol` con `netlify-cli`.
+
+- **Secreto requerido**: `NETLIFY_AUTH_TOKEN` en GitHub (Settings → Secrets and
+  variables → Actions). Nunca se imprime ni se escribe en el repositorio.
+- **Qué hace el workflow**: checkout, Node 20, `npm ci` en `frontend/`, build con la
+  variable de entorno y `netlify deploy --prod --dir=dist --site=carresol`.
+- **Cómo relanzarlo**: Actions → *Despliega el frontend en Netlify* → *Run workflow*
+  (`workflow_dispatch`), o simplemente un `git push` a `main`.
+
+> Alternativa: enlazar el repositorio en Netlify (Link repository) y borrar el
+> workflow; exige autorizar la app de Netlify en GitHub desde la interfaz.
 
 ## Alternativa Vercel (referencia)
 

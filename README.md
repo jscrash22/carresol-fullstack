@@ -7,6 +7,9 @@ optimización, logging, documentación y despliegue en la nube.
 
 Todo el código, comentarios y textos de UI están **en español**.
 
+**Autores:** Juan Solórzano y Paola Sánchez · **Docente:** Damian Nicolalde ·
+**Materia:** Desarrollo de Plataformas.
+
 [![CI](https://github.com/jscrash22/carresol-fullstack/actions/workflows/ci.yml/badge.svg)](https://github.com/jscrash22/carresol-fullstack/actions/workflows/ci.yml)
 
 ---
@@ -35,7 +38,7 @@ Todo el código, comentarios y textos de UI están **en español**.
 | Pruebas front | **Vitest** + @vue/test-utils + jsdom · **Playwright** E2E |
 | Pruebas back | **Vitest** (validadores, auth, errorHandler, respuestas, totales) + smoke E2E propio |
 | Calidad | **ESLint 9 flat config** (front y back) · `npm audit` · escaneo de secretos |
-| Despliegue | Frontend **Netlify** · Backend **Render** · BD **Supabase** · CI GitHub Actions |
+| Despliegue | Frontend **Netlify** (despliegue continuo con `.github/workflows/deploy-frontend.yml`) · Backend **Render** · BD **Supabase** · CI GitHub Actions |
 
 ---
 
@@ -164,7 +167,7 @@ Análisis OWASP completo: [`docs/SEGURIDAD_RDA3.md`](docs/SEGURIDAD_RDA3.md).
 | Depuración con herramientas del navegador | `docs/DEPURACION_RDA3.md` + traces de Playwright |
 | Optimización medida y refactor | `rendimiento-antes-despues.md` |
 | Despliegue con variables de entorno + logging + pruebas en producción | https://carresol.netlify.app · `produccion.txt` · `produccion-e2e.txt` |
-| PDF completo | `docs/RDA3/RDA3_Carresol_*.pdf` |
+| PDF completo | `docs/RDA3/RDA3_Carresol_Solorzano_Sanchez.pdf` |
 | Commits claros y progresivos | `git log --oneline rda3-vue` |
 | Guion de defensa y manual de usuario | `docs/GUION_DEFENSA.md`, `docs/MANUAL_USUARIO.md` |
 | Smoke backend 81+ PASS sin regresiones | 84 PASS (`fase9-smoke.txt`) |
@@ -204,10 +207,10 @@ Análisis OWASP completo: [`docs/SEGURIDAD_RDA3.md`](docs/SEGURIDAD_RDA3.md).
 
 ---
 
-## 👤 Autor
+## 👤 Autores
 
-Proyecto académico de **Desarrollo de Plataformas** (RDA 3). Datos de portada del PDF:
-`[COMPLETAR: nombre, paralelo, docente]`.
+Proyecto académico de **Desarrollo de Plataformas** (RDA 3) de **Juan Solórzano** y
+**Paola Sánchez** · Docente: **Damian Nicolalde**.
 
 > Tienda de demostración académica: pedidos y pagos simulados; no se envía ningún
 > producto. Evita ingresar datos personales sensibles reales.

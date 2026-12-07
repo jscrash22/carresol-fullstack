@@ -1,5 +1,8 @@
 # Reporte final RDA 3 — Carresol con Vue 3
 
+> Autores: **Juan Solórzano** y **Paola Sánchez** · Docente: **Damian Nicolalde** ·
+> Materia: Desarrollo de Plataformas.
+>
 > Documento honesto de cierre. Cada cifra fue ejecutada en este repositorio;
 > la evidencia cruda vive en `docs/evidencias/rda3/`.
 
@@ -84,25 +87,26 @@ Todas están en `docs/DECISIONES_RDA3.md`. Las más relevantes:
 - Token en `sessionStorage` (riesgo XSS aceptado y documentado; `v-html` prohibido y CSP estricta).
 - Carrito y favoritos por variante/dueño conservando las reglas del Reto 2.
 - El backend solo se amplió: `POST /api/logs/cliente`, `X-Request-Id`, `Cache-Control` autenticado, CORS y utilidades probadas. El contrato no se rompió.
-- No se hizo `push` ni `push --force` (no autorizado en la sesión).
-- Despliegue manual del `dist` en Netlify vía API; `CORS_ORIGIN` de Render actualizado con el origen real.
+- El `push` se hizo (sin `--force`) y el frontend se despliega con
+  `.github/workflows/deploy-frontend.yml` en cada push a `main` (token como secreto
+  `NETLIFY_AUTH_TOKEN`); `CORS_ORIGIN` de Render actualizado con el origen real.
 
-## 6. Bloqueos y lo que queda para el estudiante
+## 6. Qué queda pendiente a mano para Juan y Paola
 
-1. **Datos personales del PDF**: la portada tiene placeholders. Editarlos en
-   `docs/RDA3/fuente.html` y regenerar con `cd frontend; npm.cmd run pdf`.
-2. **Push**: el trabajo está en la rama local `rda3-vue` (y fusionado a `main`
-   localmente). Falta `git push origin rda3-vue main` cuando lo autorice.
-3. **Despliegue continuo**: el sitio de Netlify se desplegó manualmente. Para que
-   cada push despliegue solo, conectar el repo en Netlify (base `frontend`) o
-   seguir usando `netlify-cli deploy`.
-4. **Rotar credenciales** si el documento privado de accesos se comparte o si se
-   entrega el ZIP a terceros (los tokens de Netlify/Render no están en el repo ni
-   en el ZIP).
-5. **Lighthouse de producción** pendiente (ver arriba).
-6. **Carpeta duplicada anidada** `carresol-fullstack-main.1 - copia/` dentro del
-   repo: es una copia completa sin seguimiento; no se tocó. Revisarla y borrarla
-   si es accidental.
+1. **Capturas de los paneles**: tomar capturas de Netlify (deploy exitoso y variables
+   con valores ocultos), Render (servicio y variables ocultas) y GitHub Actions en
+   verde, y añadirlas al PDF (sección 6); requieren iniciar sesión en sus cuentas.
+2. **Opcional**: enlazar el repositorio en Netlify (Link repository) y borrar
+   `.github/workflows/deploy-frontend.yml`.
+3. **Móvil real**: abrir el sitio en su teléfono y confirmar que el menú ☰ carga
+   cerrado; medir Lighthouse móvil en su propio Chrome sobre
+   https://carresol.netlify.app si el resultado de esta máquina fue anómalo.
+4. **Rotar los tokens** (Netlify, Render, GitHub, Supabase) y actualizar el secreto
+   `NETLIFY_AUTH_TOKEN` en GitHub y las variables de Render. Cambiar `JWT_SECRET`
+   cierra las sesiones activas.
+5. **Aportes personales**: cada uno escribe su aporte real en
+   `docs/REFLEXION_FINAL.md` y ensayan el guion de `docs/GUION_DEFENSA.md` (abrir
+   `/api/health` un minuto antes de la demo por el arranque en frío de Render).
 
 ## 7. Preguntas que el docente probablemente hará y dónde está la respuesta
 
