@@ -1,0 +1,52 @@
+# Despliegue automático del frontend Vue a Netlify en cada push a main.
+#
+# La integración nativa Netlify↔GitHub requiere autorizar la app de Netlify en
+# GitHub desde la interfaz de Netlify (un clic del dueño de la cuenta). Mientras
+# tanto, este workflow hace lo mismo de forma automática con la CLI de Netlify
+# y un token guardado como secreto del repositorio (NETLIFY_AUTH_TOKEN).
+#
+# Requisitos (ya configurados en el repo):
+#   - Secret  NETLIFY_AUTH_TOKEN
+#   - El sitio de Netlify `carresol` (id en env, no es secreto)
+name: Deploy frontend (Netlify)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-netlify
+  cancel-in-progress: true
+
+env:
+  NETLIFY_SITE_ID: c68bad8c-704c-4e23-b10e-8194e0aecd4d
+  VITE_API_URL: https://carresol-api.onrender.com/api
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        working-directory: frontend
+        run: npm ci
+
+      - name: Compilar
+        working-directory: frontend
+        run: npm run build
+
+      - name: Publicar en Netlify
+        run: npx --yes netlify-cli@latest deploy --prod --dir=frontend/dist --site="$NETLIFY_SITE_ID"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
