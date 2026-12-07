@@ -2,6 +2,7 @@
 // Editor de imágenes múltiples: URL, alt, principal y orden, con vista previa.
 // Reglas: solo assets/img/... o https://; alt obligatorio; una sola principal.
 import { computed, ref } from 'vue'
+import { resolverUrlImagen } from '@/utils/imagenes'
 
 const props = defineProps({
   producto: { type: Object, default: null },
@@ -13,7 +14,7 @@ let contador = 0
 const iniciales = props.producto?.imagenes?.length
   ? props.producto.imagenes.map((i) => ({
       url: i.url,
-      altText: i.altText ?? '',
+      altText: i.altText ?? i.alt ?? '',
       esPrincipal: Boolean(i.esPrincipal),
       orden: Number(i.orden ?? 0),
     }))
@@ -96,7 +97,7 @@ defineExpose({ valores, validar })
       <img
         v-if="principal?.url"
         class="editor-imagenes__img"
-        :src="principal.url"
+        :src="resolverUrlImagen(principal.url) || ''"
         :alt="principal.altText || 'Vista previa de la imagen principal'"
       >
       <p
@@ -127,7 +128,7 @@ defineExpose({ valores, validar })
     >
       <img
         v-if="fila.url"
-        :src="fila.url"
+        :src="resolverUrlImagen(fila.url)"
         alt=""
         class="mini-producto"
       >

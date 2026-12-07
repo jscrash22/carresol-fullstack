@@ -1,5 +1,5 @@
+import { configDefaults, defineConfig } from 'vitest/config'
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 // Configuración de build, dev y pruebas del frontend Vue de Carresol.
@@ -32,6 +32,10 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./tests/setup.js'],
+    exclude: [...configDefaults.exclude, 'e2e/**'],
+    // jsdom tarda en crearse en este equipo (Windows + OneDrive): margen amplio
+    // para que la instrumentación de cobertura no provoque timeouts falsos.
+    testTimeout: 20000,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],

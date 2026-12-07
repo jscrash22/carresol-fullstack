@@ -11,6 +11,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
 import { CLAVES, sesion } from '@/utils/almacenamiento'
 import { formatearPrecio } from '@/utils/formato'
+import { IMAGEN_FALLBACK, resolverUrlImagen } from '@/utils/imagenes'
 
 const props = defineProps({
   abierto: { type: Boolean, default: false },
@@ -88,7 +89,7 @@ function finalizar() {
         class="item-carrito"
       >
         <img
-          :src="item.imagen || ''"
+          :src="resolverUrlImagen(item.imagen) || IMAGEN_FALLBACK"
           :alt="item.alt || item.nombre"
           loading="lazy"
         >

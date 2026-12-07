@@ -1,7 +1,7 @@
 <script setup>
 // Galería del detalle: imagen principal + miniaturas seleccionables.
 import { computed, ref, watch } from 'vue'
-import { altImagenPrincipal, IMAGEN_FALLBACK, urlImagenPrincipal } from '@/utils/imagenes'
+import { altImagenPrincipal, IMAGEN_FALLBACK, resolverUrlImagen, urlImagenPrincipal } from '@/utils/imagenes'
 
 const props = defineProps({
   producto: { type: Object, required: true },
@@ -48,7 +48,7 @@ function alErrorImagen(evento) {
       <img
         v-for="foto in miniaturas"
         :key="foto.url"
-        :src="foto.url"
+        :src="resolverUrlImagen(foto.url)"
         :alt="foto.altText || foto.alt || `Foto de ${producto.nombre}`"
         role="button"
         tabindex="0"
