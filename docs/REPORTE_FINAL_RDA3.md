@@ -121,3 +121,50 @@ Todas están en `docs/DECISIONES_RDA3.md`. Las más relevantes:
 | ¿Cómo funciona el arranque en frío? | `frontend/src/services/http.js` (reintentos GET) |
 | ¿Qué cambió en el backend? | `docs/DECISIONES_RDA3.md` §3 |
 | ¿Dónde está desplegado? | https://carresol.netlify.app (Frontend) y Render (API) |
+
+## 8. Cierre final: resultados reales y matriz de evidencias
+
+Todo lo siguiente se ejecutó en esta sesión (2026-12-07):
+
+| Comprobación | Resultado real | Evidencia |
+|---|---|---|
+| ESLint frontend / backend | **0 errores / 0 advertencias** en ambos | `fase15-lint-frontend.txt`, `fase15-lint-backend.txt` |
+| Vitest frontend | **146 pruebas / 30 archivos** (incluye el menú móvil) | `fase15-test-frontend.txt` |
+| Vitest backend | **35 pruebas / 7 archivos** | `fase15-test-backend.txt` |
+| Smoke E2E en esquema aislado `rda3test` | **84 PASS / 0 FAIL** (nunca contra datos reales) | `fase15-smoke.txt` |
+| Build de producción | Correcto | `fase15-build-frontend.txt` |
+| Escaneo de secretos (repo) | **0 fugas** en 292 archivos de texto | `fase15-escaneo-secretos.txt` |
+| Escaneo de secretos (ZIP de entrega) | **0 fugas** en 302 archivos de texto | `fase15-escaneo-zip.txt` |
+| Workflows de GitHub Actions | `ci.yml` y `deploy-frontend.yml` en **verde** tras el push a `main`; `ci.yml` en verde en `rda3-vue` | `gh run list` |
+| Producción | Home, `/catalogo` y `/admin/productos` → 200; CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` presentes; CORS permitido desde el sitio y rechazado desde otro origen | `produccion-final.txt` |
+| Lighthouse móvil en producción | Rendimiento 55 · Accesibilidad 100 · Buenas prácticas 100 · SEO 100 (TBT anómalo en esta VM, sin ajustar cifras) | `lighthouse-produccion.report.json`, `lighthouse-produccion.txt` |
+| Menú móvil | Cerrado al cargar, 44×44 px, sin scroll horizontal a 375/360/820 px; verificado también en producción | `movil.txt`, `movil-produccion-*.png`, `docs/DEPURACION_RDA3.md` (Caso 8) |
+| ZIP de entrega | `RDA3_Solorzano_Sanchez.zip` (12,25 MB, 449 archivos; no versionado) con todo lo requerido y nada de la lista de exclusión | `fase15-escaneo-zip.txt` |
+
+### Matriz de requisitos RDA 3 → evidencia
+
+| Requisito | Evidencia |
+|---|---|
+| Frontend exclusivamente Vue 3 | `frontend/` · MVC archivado en `docs/legacy/frontend-reto2/` |
+| Arquitectura por componentes y rutas protegidas | `frontend/src/components/**`, `frontend/src/router/index.js`, `guards.spec.js` |
+| CRUD completo conectado | `frontend/src/views/admin/**` · E2E test 3 |
+| Pinia + composables | `frontend/src/stores/**`, `frontend/src/composables/**` |
+| Errores y mensajes claros | `frontend/src/services/http.js` (`ApiError`), `AlertBanner` |
+| Diseño Bootstrap profesional y accesible | `frontend/src/assets/styles/theme.css` · Lighthouse accesibilidad 100 |
+| JWT, roles, CORS, validación, errores | `server/middleware/**`, `server/app.js` · `fase15-smoke.txt` |
+| ≥ 3 riesgos OWASP | `docs/SEGURIDAD_RDA3.md` (6 riesgos) + `seguridad.txt` |
+| Axios + formularios + CRUD E2E | `frontend/e2e/` · `e2e-vue.txt` |
+| Vitest + cobertura + ESLint 0 | `cobertura.txt`, `cobertura-backend.txt`, `fase15-lint-*.txt`, `fase15-test-*.txt` |
+| Depuración del navegador | `docs/DEPURACION_RDA3.md` (8 casos) + traces de Playwright |
+| Optimización medida y refactor | `rendimiento-antes-despues.md` · `lighthouse-produccion.report.json` |
+| Despliegue + variables + logging + producción | https://carresol.netlify.app · `produccion-final.txt` · `.github/workflows/deploy-frontend.yml` |
+| PDF, guion y manual | `docs/RDA3/RDA3_Carresol_Solorzano_Sanchez.pdf` · `docs/GUION_DEFENSA.md` · `docs/MANUAL_USUARIO.md` |
+| Smoke 81+ sin regresiones | 84 PASS (`fase15-smoke.txt`) |
+
+### Lo que quedó hecho
+
+Portada y PDF finales, documentación sincronizada, menú móvil corregido con pruebas y evidencia, variable de Netlify documentada como paso manual, verificación técnica completa, push a `main` y `rda3-vue`, comprobación en producción, Lighthouse de producción y ZIP de entrega escaneado.
+
+### Lo que queda a mano
+
+Ver la lista de la sección 6 (capturas de paneles, enlace opcional en Netlify, prueba en teléfono real, rotación de tokens y aportes personales de cada estudiante).
