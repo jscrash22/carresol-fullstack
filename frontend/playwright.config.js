@@ -27,12 +27,15 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // El backend debe estar levantado aparte (http://localhost:3000).
-  webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:5173',
-    reuseExistingServer: true,
-    timeout: 180000,
-    env: { VITE_API_URL: process.env.VITE_API_URL || 'http://localhost:3000/api' },
-  },
+  // En pruebas contra producción (PROD_URL) no se levanta el servidor de desarrollo.
+  webServer: process.env.PROD_URL
+    ? undefined
+    : {
+        command: 'npm run dev',
+        url: 'http://localhost:5173',
+        reuseExistingServer: true,
+        timeout: 180000,
+        env: { VITE_API_URL: process.env.VITE_API_URL || 'http://localhost:3000/api' },
+      },
 })
 

@@ -1,9 +1,10 @@
 # keepalive.yml — mantiene despierta la API (Render free) y, de paso, el
 # proyecto de Supabase gratis, con una consulta de SOLO LECTURA una vez al día.
+# También comprueba que el frontend Vue desplegado en Netlify responde.
 #
-# No hay secretos: se consulta GET /api/productos, público. GitHub puede
-# desactivar los workflows programados tras un periodo largo sin actividad en
-# el repo; si eso pasa, basta con hacer un commit o ejecutarlo a mano con
+# No hay secretos: se consulta GET /api/productos (público) y la portada del sitio.
+# GitHub puede desactivar los workflows programados tras un periodo largo sin
+# actividad en el repo; si eso pasa, basta con un commit o ejecutarlo a mano con
 # "Run workflow" (workflow_dispatch). Para reanudar un proyecto de Supabase
 # pausado: Supabase → proyecto → "Resume project".
 name: Keepalive diario
@@ -23,3 +24,5 @@ jobs:
     steps:
       - name: Consultar catálogo (solo lectura)
         run: curl -fsS --retry 5 --retry-delay 20 --max-time 120 https://carresol-api.onrender.com/api/productos > /dev/null
+      - name: Comprobar el frontend desplegado
+        run: curl -fsS --retry 3 --retry-delay 10 --max-time 60 https://carresol.netlify.app/ > /dev/null
