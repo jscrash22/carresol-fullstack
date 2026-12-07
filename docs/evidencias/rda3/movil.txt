@@ -1,0 +1,23 @@
+== 375 px ==
+scrollWidth cerrado: 375 (innerWidth 375) -> SIN scroll horizontal
+scrollWidth abierto: 375 (innerWidth 375) -> SIN scroll horizontal
+nav cerrado: display=none alto=0 visible=false aria-expanded=false
+nav abierto: alto=181 aria-expanded=true
+boton hamburguesa: 44x44
+enlaces: Inicio: 0x0 | Catálogo: 0x0 | Contacto: 0x0
+
+== 360 px ==
+scrollWidth cerrado: 360 (innerWidth 360) -> SIN scroll horizontal
+scrollWidth abierto: 360 (innerWidth 360) -> SIN scroll horizontal
+nav cerrado: display=none alto=0 visible=false aria-expanded=false
+nav abierto: alto=181 aria-expanded=true
+boton hamburguesa: 44x44
+enlaces: Inicio: 0x0 | Catálogo: 0x0 | Contacto: 0x0
+
+== 820-tablet px ==
+scrollWidth cerrado: 820 (innerWidth 820) -> SIN scroll horizontal
+scrollWidth abierto: 820 (innerWidth 820) -> SIN scroll horizontal
+nav cerrado: display=none alto=0 visible=false aria-expanded=false
+nav abierto: alto=181 aria-expanded=true
+boton hamburguesa: 44x44
+enlaces: Inicio: 0x0 | Catálogo: 0x0 | Contacto: 0x0

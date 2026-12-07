@@ -83,3 +83,25 @@ pestañas Red / Consola / Application / Performance como se describe abajo.
   segundos por archivo.
 - **Arreglo**: `testTimeout: 20000` en `frontend/vite.config.js`; no era un fallo
   de la aplicación.
+
+### Caso 8 — El menú móvil aparecía desplegado al cargar (colisión con Bootstrap)
+
+- **Síntoma**: en el sitio desplegado, a 375 px el menú ☰ aparecía ya abierto
+  (137 px de alto) aunque el botón tenía `aria-expanded="false"`; en local no se
+  reproducía.
+- **Diagnóstico**: el encabezado usaba la clase `.nav`, que también define
+  Bootstrap (`.nav { display: flex }`). En el build de producción Bootstrap se
+  carga después del tema (`index-*.css` → `bootstrap-*.css`), así que su
+  `display:flex` anulaba el `display:none` del `@media (max-width: 768px)`. En
+  desarrollo Vite inyecta el CSS en otro orden y el bug quedaba oculto. Además el
+  breakpoint (768 px) no coincidía con `lg` (992 px) y los objetivos táctiles
+  medían menos de 44 px.
+- **Arreglo**: la clase propia pasó a `.nav-principal` (sin colisión), el bloque
+  responsive cubre hasta 991 px, el panel abierto limita a `max-height: 80vh` con
+  scroll, y los enlaces y el botón ☰ miden al menos 44×44 px. Verificado en el
+  build de producción local (`vite preview`) a 375, 360 y 820 px: menú cerrado al
+  cargar, sin scroll horizontal y apertura/cierre correctos
+  (`docs/evidencias/rda3/movil.txt`).
+- **Pruebas**: `frontend/src/layouts/MainLayout.spec.js` (cerrado al cargar,
+  abre/cierra, cierra al navegar, con Escape y al tocar fuera) y el test E2E móvil
+  `7` de `frontend/e2e/carresol.spec.js`.
