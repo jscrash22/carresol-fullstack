@@ -541,6 +541,13 @@ export async function confirmarPago(id, adminId) {
     if (!pedido) return null;
     const pago = pedido.pagos[0];
     if (!pago) throw new ApiError(CODIGOS.NO_ENCONTRADO, 'El pedido no tiene pago registrado.');
+    // Un pedido cancelado ya no puede volver a tener el pago aprobado.
+    if (pedido.estado === 'cancelado') {
+      throw new ApiError(CODIGOS.REGLA_NEGOCIO, 'No se puede confirmar el pago de un pedido cancelado.');
+    }
+    if (pago.estado === 'reembolsado') {
+      throw new ApiError(CODIGOS.REGLA_NEGOCIO, 'El pago de este pedido ya fue reembolsado.');
+    }
     if (pago.estado === 'aprobado') {
       throw new ApiError(CODIGOS.REGLA_NEGOCIO, 'El pago ya estaba aprobado.');
     }

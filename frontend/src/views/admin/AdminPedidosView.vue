@@ -186,6 +186,7 @@ async function guardarEnvio(datos) {
             </option>
           </select>
           <button
+            v-if="p.estado !== 'cancelado' && p.pago?.estado !== 'aprobado' && p.pago?.estado !== 'reembolsado'"
             type="button"
             class="btn btn-mini"
             @click="confirmarPago(p)"
