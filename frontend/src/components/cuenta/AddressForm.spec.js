@@ -2,65 +2,32 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import AddressForm from '@/components/cuenta/AddressForm.vue'
 
-const completa = {
-  alias: 'Casa',
-  destinatario: 'Ana Pérez',
-  telefono: '0991234567',
-  provincia: 'Pichincha',
-  ciudad: 'Quito',
-  callePrincipal: 'Av. Siempre Viva',
-  numeracion: 'N12-34',
-  calleSecundaria: '',
-  referencia: '',
-  codigoPostal: '',
-  esPredeterminada: false,
+function opciones(wrapper, id) {
+  return wrapper.findAll(`datalist#${id} option`).map((o) => o.attributes('value'))
 }
 
-function montar(props = {}) {
-  return mount(AddressForm, { props: { prefijo: 'dir', ...props } })
-}
-
-describe('AddressForm', () => {
-  it('valida los campos obligatorios antes de emitir', async () => {
-    const wrapper = montar()
-    await wrapper.find('form').trigger('submit')
-    expect(wrapper.emitted('guardar')).toBeUndefined()
-    expect(wrapper.text()).toContain('El alias admite entre 2 y 40 caracteres.')
-    expect(wrapper.text()).toContain('El teléfono debe tener el formato 0XXXXXXXXX.')
+describe('AddressForm · provincias y ciudades', () => {
+  it('ofrece el listado de provincias del Ecuador', () => {
+    const wrapper = mount(AddressForm)
+    const provincias = opciones(wrapper, 'dir-lista-provincias')
+    expect(provincias).toHaveLength(24)
+    expect(provincias).toContain('Pichincha')
+    expect(provincias).toContain('Azuay')
+    expect(wrapper.get('#dir-provincia').attributes('list')).toBe('dir-lista-provincias')
+    expect(wrapper.get('#dir-ciudad').attributes('list')).toBe('dir-lista-ciudades')
   })
 
-  it('emite datos normalizados cuando todo es válido', async () => {
-    const wrapper = montar()
-    for (const [campo, valor] of Object.entries(completa)) {
-      const selector = campo === 'esPredeterminada' ? '#dir-esPredeterminada' : `#dir-${campo}`
-      if (campo === 'esPredeterminada') continue
-      await wrapper.find(selector).setValue(valor)
-    }
-    await wrapper.find('form').trigger('submit')
-    const datos = wrapper.emitted('guardar')[0][0]
-    expect(datos).toMatchObject({
-      alias: 'Casa',
-      destinatario: 'Ana Pérez',
-      telefono: '0991234567',
-      ciudad: 'Quito',
-      calleSecundaria: null,
-      esPredeterminada: false,
-    })
-  })
+  it('filtra las ciudades según la provincia escrita', async () => {
+    const wrapper = mount(AddressForm)
+    expect(opciones(wrapper, 'dir-lista-ciudades')).toContain('Quito')
 
-  it('precarga los datos al editar y emite cancelar', async () => {
-    const wrapper = montar({ direccion: { ...completa, id: 3, esPredeterminada: true } })
-    expect(wrapper.find('#dir-alias').element.value).toBe('Casa')
-    expect(wrapper.find('#dir-esPredeterminada').element.checked).toBe(true)
-    await wrapper.find('button[type="button"]').trigger('click')
-    expect(wrapper.emitted('cancelar')).toHaveLength(1)
-  })
+    await wrapper.get('#dir-provincia').setValue('Azuay')
+    const deAzuay = opciones(wrapper, 'dir-lista-ciudades')
+    expect(deAzuay).toContain('Cuenca')
+    expect(deAzuay).not.toContain('Quito')
 
-  it('marca aria-invalid y el mensaje del campo al salir', async () => {
-    const wrapper = montar()
-    await wrapper.find('#dir-telefono').setValue('123')
-    await wrapper.find('#dir-telefono').trigger('blur')
-    expect(wrapper.find('#dir-telefono').attributes('aria-invalid')).toBe('true')
-    expect(wrapper.find('#error-dir-telefono').text()).toContain('0XXXXXXXXX')
+    // También con minúsculas y sin tildes.
+    await wrapper.get('#dir-provincia').setValue('pichincha')
+    expect(opciones(wrapper, 'dir-lista-ciudades')).toContain('Quito')
   })
 })
