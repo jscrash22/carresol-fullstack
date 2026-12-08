@@ -170,6 +170,9 @@ export const useCarritoStore = defineStore('carrito', {
     // Revalida precios/stock con el catálogo actual. Devuelve avisos legibles.
     sincronizarConCatalogo(productosApi) {
       const avisos = []
+      // Sin catálogo (API caída, sin caché) no se puede validar nada: se conserva
+      // el carrito tal cual en lugar de vaciarlo por error.
+      if (!Array.isArray(productosApi) || productosApi.length === 0) return { avisos, cambios: false }
       const porVariante = new Map()
       const porProducto = new Map()
       for (const p of productosApi) {
@@ -219,6 +222,8 @@ export const useCarritoStore = defineStore('carrito', {
       const duenoAnterior = this.dueno || 'invitado'
       const esInvitado = duenoAnterior === 'invitado'
       const esOtro = !esInvitado && duenoAnterior !== id
+      // Mismo dueño = recarga de la página, no un inicio de sesión nuevo.
+      const esMismoDueno = !esInvitado && duenoAnterior === id
       const favoritos = useFavoritosStore()
 
       if (esOtro) {
@@ -230,6 +235,11 @@ export const useCarritoStore = defineStore('carrito', {
         if (esInvitado && this.items.length) {
           const servidor = await carritoApi.sincronizar(this.itemsParaServidor())
           this.adoptarDelServidor(servidor, productosCatalogo, id)
+        } else if (esMismoDueno) {
+          // El espejo local es el más reciente (el servidor solo se actualiza al
+          // iniciar sesión o al pagar): NO se pisa con la copia del servidor.
+          // Se sube al servidor para mantenerlo al día.
+          if (this.items.length) await carritoApi.sincronizar(this.itemsParaServidor())
         } else if (!esInvitado) {
           const servidor = await carritoApi.obtener()
           this.adoptarDelServidor(servidor, productosCatalogo, id)

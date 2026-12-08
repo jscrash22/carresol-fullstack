@@ -133,6 +133,44 @@ describe('store carrito', () => {
     expect(carrito.items).toHaveLength(0)
     expect(carrito.dueno).toBe('invitado')
   })
+
+  it('al recargar (invitado) el carrito sobrevive aunque el catálogo no esté disponible', () => {
+    const carrito = useCarritoStore()
+    carrito.inicializar()
+    carrito.agregar(variante(), { producto })
+
+    // Recarga: nueva instancia de Pinia que hidrata desde localStorage.
+    setActivePinia(createPinia())
+    const recargado = useCarritoStore()
+    recargado.inicializar()
+    expect(recargado.items).toHaveLength(1)
+
+    // La API del catálogo no respondió: sin productos no se puede validar nada.
+    recargado.sincronizarConCatalogo([])
+    expect(recargado.items).toHaveLength(1)
+  })
+
+  it('al recargar con la misma sesión no pisa el carrito local con la copia del servidor', async () => {
+    const carrito = useCarritoStore()
+    carrito.inicializar()
+    carrito.agregar(variante(), { producto })
+    carrito.dueno = '7'
+    carrito.persistir()
+
+    // Recarga en la misma pestaña: la sesión sigue viva y el servidor tiene una copia vieja.
+    setActivePinia(createPinia())
+    guardarSesion('token', { id: 7, nombre: 'Ana' })
+    vi.mocked(carritoApi.obtener).mockResolvedValue({ items: [] })
+    vi.mocked(carritoApi.sincronizar).mockResolvedValue({
+      items: [{ varianteId: 10, cantidad: 1, stockDisponible: 3, precioUnitario: 100, nombreProducto: 'Anillo Aurora' }],
+    })
+    const recargado = useCarritoStore()
+    recargado.inicializar()
+    await recargado.sincronizarTrasLogin([{ ...producto, variantes: [variante()] }])
+
+    expect(recargado.items).toHaveLength(1)
+    expect(carritoApi.obtener).not.toHaveBeenCalled()
+  })
 })
 
 describe('store favoritos', () => {
