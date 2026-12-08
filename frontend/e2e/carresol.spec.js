@@ -150,9 +150,15 @@ test('4. flujo de compra: carrito → login → checkout → pedido → mi cuent
 
 test('5. sesión eliminada → ruta protegida redirige al login', async ({ page }) => {
   await login(page, cliente())
+  // Al cargar /cuenta la app revalida el token contra /auth/me; si se borra el
+  // almacenamiento antes de que responda, la respuesta vuelve a guardar la sesión.
+  // Se espera esa revalidación antes de simular la eliminación del token.
+  const revalidacion = page
+    .waitForResponse((r) => r.url().includes('/api/auth/me'), { timeout: 60000 })
+    .catch(() => {})
   await page.goto('/cuenta')
   await expect(page.getByRole('heading', { name: 'Mi cuenta' })).toBeVisible()
-  // Simula token eliminado (como una sesión vencida/limpiada).
+  await revalidacion
   await page.evaluate(() => sessionStorage.clear())
   await page.goto('/checkout')
   await expect(page).toHaveURL(/\/login/)
