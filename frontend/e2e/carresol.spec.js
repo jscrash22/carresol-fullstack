@@ -149,6 +149,11 @@ test('4. flujo de compra: carrito → login → checkout → pedido → mi cuent
   await page.getByRole('tab', { name: 'Mis pedidos' }).click()
   await expect(page.locator('.pedido').first()).toBeVisible({ timeout: 40000 })
   await page.screenshot({ path: `${CAPTURAS}/e2e-09-mis-pedidos.png`, fullPage: true })
+
+  // Una compra nueva no debe mostrar la confirmación de la anterior.
+  await page.goto('/checkout')
+  await expect(page).toHaveURL(/\/catalogo/)
+  await expect(page.getByRole('heading', { name: '¡Pedido confirmado!' })).toHaveCount(0)
 })
 
 test('5. sesión eliminada → ruta protegida redirige al login', async ({ page }) => {

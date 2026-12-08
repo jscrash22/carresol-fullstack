@@ -79,7 +79,8 @@ watch(
 )
 
 onMounted(async () => {
-  if (checkout.pedido) return
+  // La confirmación de una compra anterior no debe reaparecer en una compra nueva.
+  if (checkout.pedido) checkout.pedido = null
   if (!carrito.items.length) {
     ui.toast('Tu carrito está vacío. Agrega productos para continuar.', 'info')
     router.replace({ name: 'catalogo' })
