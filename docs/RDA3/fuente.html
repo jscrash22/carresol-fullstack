@@ -25,6 +25,7 @@
     pre { background: #0d0d0d; color: #ece7dc; padding: 8pt; border-radius: 6pt; white-space: pre-wrap; }
     figure { margin: 8pt 0 12pt; page-break-inside: avoid; break-inside: avoid; }
     figure img { width: 100%; border: 1px solid var(--gris); border-radius: 4pt; page-break-inside: avoid; break-inside: avoid; }
+    figure.figura-movil img { width: 52%; display: block; margin: 0 auto; }
     figcaption { font-size: 8.5pt; color: #666; margin-top: 3pt; }
     .portada { height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
     .portada .marca { font-family: 'Playfair Display', serif; color: var(--dorado); font-size: 30pt; font-weight: 700; }
@@ -321,6 +322,10 @@
   <figure>
     <img src="../evidencias/rda3/capturas/e2e-08-pedido-confirmado.png" alt="Confirmación de pedido con factura simulada" />
     <figcaption>Figura 4. Pedido confirmado: totales recalculados por el servidor y factura simulada.</figcaption>
+  </figure>
+  <figure class="figura-movil">
+    <img src="../evidencias/rda3/capturas/movil-produccion-375-abierto.png" alt="Menú móvil abierto en el sitio desplegado a 375 px" />
+    <figcaption>Figura 5. Menú móvil en producción (375 px): carga cerrado, se abre al pulsar ☰ y se cierra al navegar.</figcaption>
   </figure>
 </section>
 
