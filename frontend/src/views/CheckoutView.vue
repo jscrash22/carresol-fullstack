@@ -63,6 +63,21 @@ const metodoElegido = computed(
   () => METODOS_PAGO.find((m) => m.id === form.metodoPago)?.etiqueta ?? form.metodoPago,
 )
 
+// En Ecuador, las compras mayores a $50 no se pueden facturar como consumidor final.
+const LIMITE_FACTURACION = 50
+const requiereFacturacion = computed(() => totalEstimado.value > LIMITE_FACTURACION)
+
+watch(
+  requiereFacturacion,
+  (requiere) => {
+    if (requiere && form.tipoIdentificacion === 'consumidor_final') {
+      form.tipoIdentificacion = 'cedula'
+      alCambiarTipo()
+    }
+  },
+  { immediate: true },
+)
+
 onMounted(async () => {
   if (checkout.pedido) return
   if (!carrito.items.length) {
@@ -138,6 +153,10 @@ function irAPaso2() {
 }
 
 function irAPaso3() {
+  if (requiereFacturacion.value && form.tipoIdentificacion === 'consumidor_final') {
+    aviso.value = 'El total supera los $50: por ley en Ecuador necesitamos datos de facturación (cédula o RUC).'
+    return
+  }
   if (!validarFacturacion()) {
     aviso.value = 'Revisa los datos de facturación.'
     return
@@ -336,6 +355,14 @@ async function confirmarPedido() {
             <h2 class="subtitulo-modal">
               3. Datos de facturación
             </h2>
+            <p
+              v-if="requiereFacturacion"
+              class="alerta"
+              role="alert"
+            >
+              El total supera los $50: por ley en Ecuador se necesitan datos de facturación
+              (cédula o RUC). La opción "Consumidor final" está bloqueada.
+            </p>
             <div
               class="radios"
               role="radiogroup"
@@ -352,6 +379,7 @@ async function confirmarPedido() {
                   type="radio"
                   name="checkout-facturacion"
                   :value="t.id"
+                  :disabled="t.id === 'consumidor_final' && requiereFacturacion"
                   @change="alCambiarTipo"
                 >
                 <label :for="`checkout-fact-${t.id}`">

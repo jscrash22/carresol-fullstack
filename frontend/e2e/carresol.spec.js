@@ -129,8 +129,11 @@ test('4. flujo de compra: carrito → login → checkout → pedido → mi cuent
   }
   await page.getByRole('button', { name: 'Continuar al pago' }).click()
 
-  // Paso 2: pago simulado con tarjeta y consumidor final (por defecto).
+  // Paso 2: pago simulado. El total supera los $50, así que la facturación es obligatoria.
   await expect(page.locator('legend', { hasText: '2. Método de pago' })).toBeVisible()
+  await expect(page.locator('#checkout-fact-consumidor_final')).toBeDisabled()
+  await page.locator('#checkout-fact-cedula').check()
+  await page.locator('#checkout-identificacion').fill('0102030400')
   await page.getByRole('button', { name: 'Revisar pedido' }).click()
 
   // Paso 3: confirmar (el servidor valida stock y recalcula totales).
