@@ -130,10 +130,13 @@ export async function listarProductos({ categoria, destacado, q, incluirInactivo
   if (categoria) where.categoria = { slug: categoria };
   if (destacado !== undefined) where.destacado = destacado === 'true' || destacado === true;
   if (q) {
-    // Búsqueda de texto simple y sanitizada (sin SQL del cliente: Prisma parametriza)
+    // Búsqueda de texto simple y sanitizada (sin SQL del cliente: Prisma parametriza).
+    // Incluye el material del producto y el de sus variantes aunque no esté en la descripción.
     where.OR = [
       { nombre: { contains: q, mode: 'insensitive' } },
       { descripcion: { contains: q, mode: 'insensitive' } },
+      { materiales: { some: { material: { nombre: { contains: q, mode: 'insensitive' } } } } },
+      { variantes: { some: { material: { nombre: { contains: q, mode: 'insensitive' } } } } },
     ];
   }
   const productos = await prisma.producto.findMany({

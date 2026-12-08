@@ -18,6 +18,19 @@ export const CATEGORIAS = [
   { id: 'aretes', etiqueta: 'Aretes' },
 ]
 
+// Texto sobre el que busca el buscador: nombre, descripción, categoría, materiales y variantes.
+function textoBuscable(producto) {
+  return [
+    producto.nombre,
+    producto.descripcion ?? '',
+    producto.categoria ?? '',
+    ...(producto.materiales ?? []).map((m) => m.nombre ?? ''),
+    ...(producto.variantes ?? []).map((v) => v.material ?? ''),
+  ]
+    .join(' ')
+    .toLowerCase()
+}
+
 export const useCatalogoStore = defineStore('catalogo', {
   state: () => ({
     productos: [],
@@ -37,7 +50,7 @@ export const useCatalogoStore = defineStore('catalogo', {
         (p) =>
           (state.filtro === 'todos' || p.categoria === state.filtro) &&
           (!state.soloDestacados || p.destacado) &&
-          (!termino || `${p.nombre} ${p.descripcion ?? ''}`.toLowerCase().includes(termino)),
+          (!termino || textoBuscable(p).includes(termino)),
       )
     },
     totalPaginas() {

@@ -65,6 +65,21 @@ describe('store catálogo', () => {
     expect(catalogo.filtrados.every((p) => p.destacado)).toBe(true)
   })
 
+  it('encuentra por material aunque no esté en la descripción', () => {
+    const catalogo = useCatalogoStore()
+    catalogo.productos = [
+      { id: 1, nombre: 'Anillo Aurora', descripcion: 'Pieza elegante', categoria: 'anillos', materiales: [{ nombre: 'Oro 18k' }], variantes: [] },
+      { id: 2, nombre: 'Collar Luna', descripcion: 'Baño de plata', categoria: 'collares', materiales: [{ nombre: 'Plata 925' }], variantes: [] },
+      { id: 3, nombre: 'Aretes Sol', descripcion: 'Brillo intenso', categoria: 'aretes', materiales: [], variantes: [{ material: 'Diamante' }] },
+    ]
+    catalogo.setBusqueda('oro 18k')
+    expect(catalogo.filtrados.map((p) => p.id)).toEqual([1])
+    catalogo.setBusqueda('diamante')
+    expect(catalogo.filtrados.map((p) => p.id)).toEqual([3])
+    catalogo.setBusqueda('plata')
+    expect(catalogo.filtrados.map((p) => p.id)).toEqual([2])
+  })
+
   it('pagina de 8 en 8 y recuerda filtro/página en sesión', () => {
     const catalogo = useCatalogoStore()
     catalogo.productos = productos
