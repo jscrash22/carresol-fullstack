@@ -1,7 +1,7 @@
 <script setup>
 // Vista de detalle de producto (/producto/:id): galería, variantes, stock,
 // favoritos y alta en el carrito. Sustituye al modal del Reto 2.
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import GaleriaProducto from '@/components/catalogo/GaleriaProducto.vue'
 import VariantSelector from '@/components/catalogo/VariantSelector.vue'
@@ -37,6 +37,14 @@ async function cargar() {
 }
 
 onMounted(cargar)
+
+// Ir de un producto a otro reutiliza la misma vista: hay que recargar al cambiar el id.
+watch(
+  () => route.params.id,
+  (id, anterior) => {
+    if (id && id !== anterior) cargar()
+  },
+)
 
 function agregar(variante, cantidad) {
   const resultado = carrito.agregar(variante, { producto: producto.value, cantidad })
